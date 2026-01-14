@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基础研究 - 街忆五四</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 返回按钮 -->
+    <div class="back-button-container">
+        <button class="back-button" onclick="window.location.href='index.html'">
+            <span>←</span>
+            <span>返回</span>
+        </button>
+    </div>
+
+    <!-- 基础研究页面 -->
+    <div class="docx-page">
+        <div class="docx-page-header">
+            <h1 class="docx-page-title">基础研究</h1>
+            <div class="docx-page-subtitle">五四大街保护学术研究成果</div>
+        </div>
+
+        <!-- DOCX内容容器 -->
+        <div class="docx-content-container">
+            <!-- 加载状态 -->
+            <div class="docx-loading" id="docx-loading">
+                <p>正在加载内容...</p>
+            </div>
+
+            <!-- DOCX内容 -->
+            <div class="docx-content" id="docx-content">
+                <!-- 内容将通过JavaScript动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Mammoth.js for docx parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script>
+        // 加载DOCX文件内容
+        function loadDocxContent() {
+            console.log('========== 加载基础研究DOCX文件 ==========');
+
+            const docxUrl = '大街保护/基础研究/学术研究.docx';
+            const contentDiv = document.getElementById('docx-content');
+            const loadingDiv = document.getElementById('docx-loading');
+
+            if (!contentDiv || !loadingDiv) {
+                console.error('❌ 未找到DOCX内容容器元素');
+                return;
+            }
+
+            // 显示加载状态
+            loadingDiv.style.display = 'block';
+            contentDiv.style.display = 'none';
+
+            fetch(docxUrl)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.arrayBuffer();
+                })
+                .then(arrayBuffer => {
+                    // 使用mammoth.js将DOCX转换为HTML
+                    return mammoth.convertToHtml({ arrayBuffer: arrayBuffer });
+                })
+                .then(result => {
+                    // 显示转换后的HTML内容
+                    contentDiv.innerHTML = result.value;
+                    loadingDiv.style.display = 'none';
+                    contentDiv.style.display = 'block';
+
+                    // 处理内容中的链接，确保它们可以正确跳转
+                    handleContentLinks();
+
+                    console.log('✓ DOCX解析完成');
+                })
+                .catch(error => {
+                    console.error('❌ 加载DOCX文件失败:', error);
+                    loadingDiv.innerHTML = '<p class="error-message">加载失败，请稍后重试</p>';
+                });
+        }
+
+        // 处理内容中的链接
+        function handleContentLinks() {
+            const links = document.querySelectorAll('.docx-content a');
+            links.forEach(link => {
+                // 如果链接是相对路径或未指定协议，确保它们可以正确跳转
+                const href = link.getAttribute('href');
+                if (href && !href.startsWith('http') && !href.startsWith('#')) {
+                    // 对于相对路径链接，确保它们可以正确跳转
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        window.location.href = href;
+                    });
+                }
+            });
+        }
+
+        // 页面加载完成后加载DOCX内容
+        window.addEventListener('DOMContentLoaded', loadDocxContent);
+    </script>
+</body>
+</html>

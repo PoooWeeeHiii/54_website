@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>街忆五四 - 北京五四大街数字记忆项目</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 首页 -->
+    <div id="homepage" class="page active">
+        <!-- 音乐控制按钮 -->
+        <div class="music-control" onclick="toggleMusic()">
+            <span id="musicIcon" class="music-icon">🔇</span>
+        </div>
+
+        <!-- 音频元素 -->
+        <audio id="bgMusic" loop>
+            <source src="首页/background-music.mp3" type="audio/mpeg">
+            <source src="首页/background-music.ogg" type="audio/ogg">
+        </audio>
+
+        <div class="hero">
+            <div class="hero-background"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="hero-title-part-1">街忆</span>
+                    <span class="hero-title-divider"></span>
+                    <span class="hero-title-part-2">五四</span>
+                </h1>
+                <p class="hero-description">
+                    时光之河静静流淌，穿过百年前的那个春日，在五四大街的石板路上镌刻下永不褪色的印记。这里是五四精神的发源地，是青春与理想交汇的圣地，更是历史与现实对话的桥梁。
+                </p>
+                <p class="hero-description-sub">
+                    漫步于此，仿佛能听见百年前青年学子的呐喊，能感受到那个时代的风起云涌。每一块青砖都承载着历史的温度，每一扇窗棂都诉说着岁月的故事。我们用数字技术将这份记忆编织成网，让五四大街的精神在数字时代重获新生，让这段历史在现代科技的滋养下，绽放出新的光芒。
+                </p>
+                <button class="explore-btn" onclick="handleExplore()" id="explore-btn">
+                    <span class="btn-decoration-left" style="color: #FFFFFF !important;">✦</span>
+                    <span class="btn-text">探索</span>
+                    <span class="btn-decoration-right" style="color: #FFFFFF !important;">✦</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 首页界面 -->
+    <div id="home" class="page home-page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="brand-logo">
+                    <span class="brand-text">街忆五四</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item active"><a href="#" onclick="navigateTo('home')" class="nav-link current">首页</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('overview')" class="nav-link">五四大街总览</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('culture')" class="nav-link">五四大街文化</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('contemporary')" class="nav-link">当代大街</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('protection')" class="nav-link">大街保护与要闻</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('digital-library')" class="nav-link">数字资源库</a></li>
+                </ul>
+            </div>
+        </nav>
+        <main class="home-main-content no-sidebar">
+            <!-- 主标题 -->
+            <div class="main-page-title">
+                <h1 class="main-title-text">
+                    <span class="title-highlight">街忆五四</span>
+                    <span class="title-divider">·</span>
+                    <span class="title-normal">数字记忆项目</span>
+                </h1>
+            </div>
+
+            <!-- 宣传视频 -->
+            <div class="video-container">
+                <video controls poster="数字资源库 (2)/五四大街宣传片/五四大街宣传片-封面.jpg">
+                    <source src="数字资源库 (2)/五四大街宣传片/五四大街宣传片.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                </video>
+                <p class="copyright-notice">部分影像资源来源于网络，如涉及版权问题请联系我们</p>
+            </div>
+
+            <!-- 项目介绍 -->
+            <div class="project-intro">
+                <p class="intro-text">
+                    五四大街，这条承载着百年历史记忆的文化名街，位于北京东城区，东起王府井大街，西至北池子大街，全长约748米。作为五四运动的发源地，这里见证了1919年那场波澜壮阔的爱国运动，北京大学红楼这座红砖建筑更是成为新文化运动的摇篮。街道两侧坐落着北大红楼、中国美术馆等重要文化地标，每一块青砖都诉说着历史的温度，每一扇窗棂都承载着岁月的故事。
+                </p>
+                <p class="intro-text">
+                    街忆五四数字记忆项目，旨在运用数字技术保护和传承五四大街的历史文化遗产。本项目通过三维扫描、虚拟现实、口述史采集等现代科技手段，将五四大街的建筑风貌、历史故事、人文记忆进行数字化保存与展示。我们希望让这段历史在数字时代重获新生，让更多人能够通过线上平台，深入了解五四大街的文化内涵与精神价值。这不仅是对历史的致敬，更是对五四精神的传承与弘扬，让爱国、进步、民主、科学的精神在新时代继续发光发热。
+                </p>
+            </div>
+
+            <!-- 互动地图区域 -->
+            <div class="interactive-map-section">
+                <div class="map-display-container">
+                    <div class="map-frame-wrapper" id="mapFrameWrapper">
+                        <img src="首页/原图.png" alt="互动地图" class="interactive-map" id="interactiveMap">
+                        <!-- 标签容器 -->
+                        <div class="labels-container" id="labelsContainer">
+                            <div class="landmark-label" id="label-1" data-order="0">
+                                <div class="label-title">鼓楼</div>
+                                <div class="label-description">北京古老报时建筑，地标性历史建筑</div>
+                            </div>
+                            <div class="landmark-label" id="label-2" data-order="1">
+                                <div class="label-title">北大红楼</div>
+                                <div class="label-description">五四运动发源地，新文化运动摇篮</div>
+                            </div>
+                            <div class="landmark-label" id="label-3" data-order="2">
+                                <div class="label-title">皇城根遗址公园</div>
+                                <div class="label-description">明清皇城遗迹，市民休闲文化空间</div>
+                            </div>
+                            <div class="landmark-label" id="label-4" data-order="3">
+                                <div class="label-title">中国美术馆</div>
+                                <div class="label-description">国家造型艺术殿堂，展示近现代艺术</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dialog-box">
+                    <p class="dialog-question">一起探索五四大街吧！</p>
+                    <button class="explore-button" onclick="startMapAnimation()">出发！</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- 网站页脚 -->
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">联系我们</h3>
+                    <p class="footer-text">邮箱：2023202335@ruc.edu.cn</p>
+                    <p class="footer-text">地址：北京市海淀区中关村大街59号</p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">关于我们</h3>
+                    <p class="footer-text">街忆五四数字记忆项目</p>
+                    <p class="footer-text" style="font-size: 0.9rem; margin-top: 10px;">本项目组是来自中国人民大学信息资源管理学院"数字记忆建构的理论与方法"课堂的专题小组，致力于探索属于北京五四大街的独家记忆，欢迎加入我们，发现更多可能。</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2025 街忆五四·数字记忆小组 版权所有
+                </p>
+                <p class="footer-notice">
+                    网页内部分内容来源于网络，如涉及版权问题请与我们联系
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 五四大街总览页面 -->
+    <div id="overview" class="page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="brand-logo">
+                    <span class="brand-text">街忆五四</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#" onclick="navigateTo('home')" class="nav-link">首页</a></li>
+                    <li class="nav-item active"><a href="#" onclick="navigateTo('overview')" class="nav-link">五四大街总览</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('culture')" class="nav-link">五四大街文化</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('contemporary')" class="nav-link">当代大街</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('protection')" class="nav-link">大街保护与要闻</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('digital-library')" class="nav-link">数字资源库</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- 左侧固定导航栏 -->
+        <aside class="sidebar-nav">
+            <nav class="sidebar-menu">
+                <a href="#section-gaikuang" class="sidebar-link active">大街概况</a>
+                <a href="#section-history" class="sidebar-link">大街历史</a>
+                <a href="#section-value" class="sidebar-link">大街价值</a>
+            </nav>
+        </aside>
+
+        <main class="overview-main-content">
+            <!-- 页面主标题 -->
+            <div class="page-hero">
+                <h1 class="page-title">五四大街总览</h1>
+            </div>
+
+            <!-- 页面引言 -->
+            <div class="page-intro">
+                <div class="intro-text">
+                    <p class="intro-paragraph">
+                        五四大街，是一条因五四运动而得名的历史文化名街。它位于北京东城区，全长仅约748米，东起东四西大街，西至北池子大街，恰好位于故宫与景山之间，连接着皇家宫苑与市井繁华。
+                    </p>
+                    <p class="intro-paragraph">
+                        五四大街，是北京城一句砖石写就的短诗，被历史轻轻夹在故宫的辉煌与寻常巷陌的烟火之间。秋日午后的阳光，透过金黄银杏的叶隙，在北大红楼斑驳的砖墙上投下摇曳的光斑——那砖缝里，仿佛还锁着百年前青年们灼热的呼喊与铅字滚烫的墨香。
+                    </p>
+                    <p class="intro-paragraph">
+                        风起时，叶片如金色的雨，落在中国美术馆的琉璃檐上，落在三联书店宁静的阶梯旁。行人的脚步在这里不自觉放慢，只因每一步都踏在时间的褶皱上：你可以听见红楼里激辩的回响，看见皇城根下旧砖的刻痕，触到书店里不灭的灯火。这不仅仅是一条街，它更像一座露天的记忆剧场，在砖瓦、树影与书香中，循环上演着永不落幕的"觉醒"与"传承"。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 大街概况 -->
+            <section id="section-gaikuang" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">大街概况</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <div class="text-content">
+                        <h3 class="content-subtitle">地理位置与基本信息</h3>
+                        <p class="content-text">
+                            五四大街，位于北京市东城区，<span class="highlight">东起王府井大街，西至北池子大街</span>，全长约1.3公里。这条大街因<span class="highlight">1919年的五四运动</span>而得名，是北京<span class="highlight">历史文化街区</span>的重要组成部分。街道两侧保存着大量的历史建筑，见证了中国近现代史上的重要时刻。
+                        </p>
+
+                        <p class="content-text">
+                            五四大街地处北京城<span class="highlight">中心地带</span>，东邻<span class="highlight">王府井商业街</span>，西接<span class="highlight">天安门广场区域</span>，南邻长安街，北邻<span class="highlight">故宫博物院</span>。优越的地理位置使其成为连接北京历史文化核心区域的重要通道。
+                        </p>
+
+                        <div class="single-image">
+                            <img src="五四大街总览/大街概况/大街概况2.jpg" alt="五四大街风貌" class="content-image">
+                        </div>
+
+                        <h3 class="content-subtitle">历史沿革</h3>
+                        <p class="content-text">
+                            五四大街原名<span class="highlight">景山前街</span>，明清时期已有记载。街道最初是通往<span class="highlight">景山公园</span>的重要通道，两旁分布着一些<span class="highlight">官署和民居</span>，建筑风格古朴典雅，体现了中国传统城市的规划理念。这一时期，街道的功能主要是连接皇宫与外城，是北京城市格局的重要组成部分。
+                        </p>
+
+                        <p class="content-text">
+                            <span class="emphasis">1919年5月4日</span>，五四运动爆发，北京大学、高等师范学校等十四所高校的<span class="highlight">三千余名青年学子</span>从这条大街出发，游行至天安门广场，掀起了波澜壮阔的爱国运动。学生们高举"外争主权，内除国贼"的旗帜，要求<span class="highlight">废除不平等条约</span>、<span class="highlight">惩办卖国贼</span>。这场运动揭开了中国<span class="highlight">新民主主义革命</span>的序幕，也使五四大街成为具有重要历史意义的地点。为纪念这一历史事件，这条大街被更名为<span class="highlight">五四大街</span>。
+                        </p>
+
+                        <div class="single-image">
+                            <img src="五四大街总览/大街概况/大街总览1.jpg" alt="五四大街全景" class="content-image">
+                        </div>
+
+                        <h3 class="content-subtitle">街道特色</h3>
+                        <p class="content-text">
+                            五四大街的<span class="highlight">建筑风格</span>独树一帜，融合了<span class="highlight">中国传统建筑</span>与<span class="highlight">西方建筑</span>的元素。街道两侧坐落着众多<span class="highlight">历史建筑</span>，其中最为著名的是<span class="highlight">北大红楼</span>。这座建于1918年的建筑，是北京大学的旧址，也是五四运动的发源地之一。红楼以其独特的红砖墙而得名，已成为<span class="highlight">国家重点文物保护单位</span>。
+                        </p>
+
+                        <p class="content-text">
+                            除北大红楼外，五四大街附近还有<span class="highlight">景山公园</span>、<span class="highlight">故宫博物院</span>、<span class="highlight">中山公园</span>等知名景点。街道两旁的梧桐树枝繁叶茂，为行人提供了一片阴凉。漫步五四大街，仿佛穿越时空，感受着历史的厚重与现代的活力。
+                        </p>
+
+                        <h3 class="content-subtitle">文化传承</h3>
+                        <p class="content-text">
+                            五四精神——<span class="highlight">爱国、进步、民主、科学</span>，至今仍然激励着一代又一代的中国人民。五四大街作为五四运动的<span class="highlight">发源地</span>，不仅是历史文化街区，更是爱国主义教育和革命传统教育的<span class="highlight">重要基地</span>。每年都有大量游客和学子来到这里，感受那段激情燃烧的岁月，传承和弘扬五四精神。
+                        </p>
+
+                        <p class="content-text">
+                            如今的五四大街，既保留着历史的<span class="highlight">厚重与庄严</span>，又融入了现代的<span class="highlight">活力与创新</span>。街道周边聚集了众多<span class="highlight">文化机构</span>、<span class="highlight">艺术院校</span>和<span class="highlight">博物馆</span>，成为北京文化艺术的重要聚集地。这里承载着过去的记忆，也孕育着未来的希望。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 大街历史 -->
+            <section id="section-history" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">大街历史</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-left">
+                                <div class="timeline-content">
+                                    <h3 class="timeline-title">明清时期</h3>
+                                    <span class="timeline-period">1368-1911</span>
+                                    <p class="timeline-text">
+                                        五四大街在明清时期称景山前街，是通往景山公园的重要通道。街道两旁分布着一些官署和民居，建筑风格古朴典雅，体现了中国传统城市的规划理念。这一时期，街道的功能主要是连接皇宫与外城，是北京城市格局的重要组成部分。
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="timeline-marker">
+                                <span class="timeline-dot"></span>
+                                <span class="timeline-line"></span>
+                            </div>
+                            <div class="timeline-right">
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-left">
+                                <div class="timeline-image-wrapper">
+                                    <img src="五四大街总览/大街概况/1921年北大红楼远景远景.jpg" alt="1921年北大红楼远景" class="timeline-image">
+                                </div>
+                            </div>
+                            <div class="timeline-marker">
+                                <span class="timeline-dot"></span>
+                                <span class="timeline-line"></span>
+                            </div>
+                            <div class="timeline-right">
+                                <div class="timeline-content">
+                                    <h3 class="timeline-title">民国时期</h3>
+                                    <span class="timeline-period">1912-1949</span>
+                                    <p class="timeline-text">
+                                        进入民国后，五四大街周围聚集了多所高校和文化机构，成为北京的文化教育中心。
+                                    </p>
+                                    <div class="timeline-events">
+                                        <div class="timeline-event">
+                                            <span class="event-year">1918年</span>
+                                            <span class="event-desc">新文化运动兴起——陈独秀在北大红楼创办《新青年》杂志。</span>
+                                        </div>
+                                        <div class="timeline-event">
+                                            <span class="event-year">1919年</span>
+                                            <span class="event-desc">五四运动爆发——以北大红楼为策源地，运动席卷全国。</span>
+                                        </div>
+                                        <div class="timeline-event">
+                                            <span class="event-year">1920年</span>
+                                            <span class="event-desc">马克思主义传播——李大钊在红楼建立马克思主义研究会。</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-left">
+                                <div class="timeline-content">
+                                    <h3 class="timeline-title">新中国成立后</h3>
+                                    <span class="timeline-period">1949至今</span>
+                                    <div class="timeline-events">
+                                        <div class="timeline-event">
+                                            <span class="event-year">1949年</span>
+                                            <span class="event-desc">新中国成立——街区作为历史文化地标得到保护。</span>
+                                        </div>
+                                        <div class="timeline-event">
+                                            <span class="event-year">1961年</span>
+                                            <span class="event-desc">文物重点保护——北大红楼被公布为第一批全国重点文物保护单位。</span>
+                                        </div>
+                                        <div class="timeline-event">
+                                            <span class="event-year">2022年</span>
+                                            <span class="event-desc">地名保护名录——五四大街入选《首都功能核心区传统地名保护名录（第一批）》。</span>
+                                        </div>
+                                    </div>
+                                    <p class="timeline-text" style="margin-top: 15px;">
+                                        如今，五四大街得到了充分的保护和修缮。政府高度重视这条街道的历史价值，将其列为历史文化街区。街道两侧的建筑得到了维护，历史风貌得以保留。同时，为了适应城市发展的需要，街道的基础设施也进行了现代化改造。
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="timeline-marker">
+                                <span class="timeline-dot"></span>
+                                <span class="timeline-line"></span>
+                            </div>
+                            <div class="timeline-right">
+                                <div class="timeline-image-wrapper">
+                                    <img src="五四大街总览/大街概况/新中国成立后五四大街图片.png" alt="新中国成立后的五四大街" class="timeline-image">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-left">
+                                <div class="timeline-image-wrapper">
+                                    <img src="五四大街总览/大街概况/建筑特色图片.jpg" alt="建筑特色" class="timeline-image">
+                                </div>
+                            </div>
+                            <div class="timeline-marker">
+                                <span class="timeline-dot"></span>
+                            </div>
+                            <div class="timeline-right">
+                                <div class="timeline-content">
+                                    <h3 class="timeline-title">建筑特色</h3>
+                                    <span class="timeline-period">建筑风貌</span>
+                                    <p class="timeline-text">
+                                        五四大街两侧的建筑各具特色，既有明清时期的传统建筑，也有民国时期的西式建筑。这些建筑不仅见证了北京城市发展的历史，也反映了不同时期的建筑风格和文化特点。其中一些重要的历史建筑，如北大红楼等，已成为国家文物保护单位。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 大街价值 -->
+            <section id="section-value" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">大街价值</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <div class="value-list">
+                        <div class="value-item">
+                            <div class="value-image-container">
+                                <img src="五四大街总览/大街价值/历史文化价值图片.jpg" alt="历史文化价值" class="value-image">
+                                <div class="value-image-overlay">
+                                    <span class="value-image-icon">🏛️</span>
+                                </div>
+                            </div>
+                            <div class="value-content">
+                                <h3 class="value-title">历史文化价值</h3>
+                                <p class="value-description">
+                                    五四大街作为五四运动的发源地，承载着重要的历史记忆。这里见证了中国近现代史上的重要转折点，是爱国主义教育和革命传统教育的重要基地。街道两侧的历史建筑，如北大红楼等，都是珍贵的历史文化遗产。
+                                </p>
+                                <div class="value-highlights">
+                                    <span class="value-tag">五四运动发源地</span>
+                                    <span class="value-tag">爱国主义教育基地</span>
+                                    <span class="value-tag">历史文化遗产</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="value-item reverse">
+                            <div class="value-image-container">
+                                <img src="五四大街总览/大街价值/文化与艺术价值图片.jpeg" alt="文化艺术价值" class="value-image">
+                                <div class="value-image-overlay">
+                                    <span class="value-image-icon">🎭</span>
+                                </div>
+                            </div>
+                            <div class="value-content">
+                                <h3 class="value-title">文化艺术价值</h3>
+                                <p class="value-description">
+                                    五四大街周边聚集了众多文化机构，包括博物馆、美术馆、艺术院校等。这里是北京文化艺术的重要聚集地，举办过大量的文化活动，产生了广泛的文化影响。街道本身也是一件艺术品，体现了不同时期的建筑美学。
+                                </p>
+                                <div class="value-highlights">
+                                    <span class="value-tag">文化机构聚集</span>
+                                    <span class="value-tag">建筑美学展示</span>
+                                    <span class="value-tag">文化艺术中心</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="value-item">
+                            <div class="value-image-container">
+                                <img src="五四大街总览/大街价值/教育价值图片.jpg" alt="教育价值" class="value-image">
+                                <div class="value-image-overlay">
+                                    <span class="value-image-icon">🎓</span>
+                                </div>
+                            </div>
+                            <div class="value-content">
+                                <h3 class="value-title">教育价值</h3>
+                                <p class="value-description">
+                                    五四大街是北京大学等著名学府所在地，是中国现代高等教育的发祥地之一。五四精神——爱国、进步、民主、科学，至今仍然激励着一代又一代的青年学子。这里是进行爱国主义和历史文化教育的重要场所。
+                                </p>
+                                <div class="value-highlights">
+                                    <span class="value-tag">高等教育发祥地</span>
+                                    <span class="value-tag">五四精神传承</span>
+                                    <span class="value-tag">青年学子激励</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="value-item reverse">
+                            <div class="value-image-container">
+                                <img src="五四大街总览/大街价值/城市发展价值图片.jpeg" alt="城市发展价值" class="value-image">
+                                <div class="value-image-overlay">
+                                    <span class="value-image-icon">🌆</span>
+                                </div>
+                            </div>
+                            <div class="value-content">
+                                <h3 class="value-title">城市发展价值</h3>
+                                <p class="value-description">
+                                    五四大街的保护和开发，体现了北京对历史文化保护与现代城市发展之间平衡的探索。这条街道的保护经验，为其他城市的历史街区保护提供了借鉴。同时，它也是北京城市文化形象的重要载体。
+                                </p>
+                                <div class="value-highlights">
+                                    <span class="value-tag">历史街区保护</span>
+                                    <span class="value-tag">城市文化形象</span>
+                                    <span class="value-tag">保护与开发平衡</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 网站页脚 -->
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">联系我们</h3>
+                    <p class="footer-text">邮箱：2023202335@ruc.edu.cn</p>
+                    <p class="footer-text">地址：北京市海淀区中关村大街59号</p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">关于我们</h3>
+                    <p class="footer-text">街忆五四数字记忆项目</p>
+                    <p class="footer-text" style="font-size: 0.9rem; margin-top: 10px;">本项目组是来自中国人民大学信息资源管理学院"数字记忆建构的理论与方法"课堂的专题小组，致力于探索属于北京五四大街的独家记忆，欢迎加入我们，发现更多可能。</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2025 街忆五四·数字记忆小组 版权所有
+                </p>
+                <p class="footer-notice">
+                    网页内部分内容来源于网络，如涉及版权问题请与我们联系
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 五四大街文化页面 -->
+    <div id="culture" class="page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="brand-logo">
+                    <span class="brand-text">街忆五四</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#" onclick="navigateTo('home')" class="nav-link">首页</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('overview')" class="nav-link">五四大街总览</a></li>
+                    <li class="nav-item active"><a href="#" class="nav-link current">五四大街文化</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('contemporary')" class="nav-link">当代大街</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('protection')" class="nav-link">大街保护与要闻</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('digital-library')" class="nav-link">数字资源库</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- 左侧固定导航栏 -->
+        <aside class="sidebar-nav">
+            <nav class="sidebar-menu">
+                <a href="#section-revolution" class="sidebar-link active">五四革命文化</a>
+                <a href="#section-people" class="sidebar-link">人物与故事专题</a>
+                <a href="#section-artifacts" class="sidebar-link">文物与文献展</a>
+            </nav>
+        </aside>
+
+        <main class="overview-main-content">
+            <!-- 页面主标题 -->
+            <div class="page-hero">
+                <h1 class="page-title">五四大街文化</h1>
+            </div>
+
+            <!-- 页面引言 -->
+            <div class="culture-intro">
+                <p class="intro-text">
+                    五四精神，是中华民族的精神标识。它诞生于百年前的那个春日，穿越时空，至今仍在激励着我们。五四精神不仅是历史的记忆，更是当代的精神财富。在过去，它唤醒了沉睡的中华民族，开启了中国现代化的新征程；在当下，它继续指引着我们前行，成为我们面对挑战时的精神支柱。五四精神的内核——爱国、进步、民主、科学，穿越百年依然熠熠生辉，成为中华民族伟大复兴的重要精神动力。
+                </p>
+            </div>
+
+            <!-- 五四革命文化 -->
+            <section id="section-revolution" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">五四革命文化</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <div class="revolution-content">
+                        <!-- 民主与科学 -->
+                        <div class="revolution-section">
+                            <div class="section-subtitle">民主与科学：新思想的启蒙</div>
+                            <p class="content-text">
+                                1917年，蔡元培出任北京大学校长，以其"思想自由，兼容并包"的办学方针，将北大红楼塑造为新旧思想交锋与融合的核心舞台。他既引进了陈独秀、胡适、李大钊、鲁迅等倡导新文化的学者，也保留了辜鸿铭等旧学代表人物，由此营造出空前活跃的学术民主氛围。
+                            </p>
+                            <p class="content-text">
+                                同年，陈独秀受聘为文科学长，《新青年》编辑部随之迁至北京，落户红楼。这份刊物迅速成为新文化运动的"司令部"，一系列影响深远的文化变革由此策动：
+                            </p>
+                            <ul class="feature-list">
+                                <li><strong>文学革命率先兴起：</strong>1917年，胡适在《新青年》发表《文学改良刍议》，陈独秀紧接着发表《文学革命论》，共同推动以白话文取代文言文的运动。</li>
+                                <li><strong>礼教批判深入社会：</strong>1918年，鲁迅在《新青年》上发表中国第一部现代白话小说《狂人日记》，尖锐揭示封建礼教"吃人"的本质；学者吴虞随之发表《吃人与礼教》，形成有力呼应。</li>
+                                <li><strong>妇女解放议题展开：</strong>围绕女子教育、婚姻自主与社会平等，知识界展开了广泛而热烈的讨论。</li>
+                            </ul>
+                            <p class="content-text">
+                                红楼因此不再只是一座建筑，而成为一个时代的象征：民主与科学的精神在此激荡，现代中国的思想启蒙在此生根。
+                            </p>
+                        </div>
+
+                        <!-- 爱国 -->
+                        <div class="revolution-section">
+                            <div class="section-subtitle">爱国：五四运动的发源</div>
+
+                            <div class="subsection">
+                                <h5 class="subsection-title">1919年5月3日晚：决策之夜</h5>
+                                <p class="content-text">
+                                    巴黎和会外交失败的消息传来，北大学生在法科大礼堂召开紧急会议。会议决定将原定的5月7日国耻日游行提前至5月4日，并联络北京其他高校。学生领袖许德珩、傅斯年等通宵起草了《北京学生界宣言》，新潮社的罗家伦则在游行当日上午，于红楼一层的房间里，站在桌边仓促写下了那篇著名的《北京全体学界通告》。
+                                </p>
+                            </div>
+
+                            <div class="subsection">
+                                <h5 class="subsection-title">1919年5月4日下午：游行与激变</h5>
+                                <p class="content-text">
+                                    当天下午，北大、北京高等师范学校等十几所学校的三千多名学生，从北大红楼等处汇集到天安门前举行集会。他们手持"外争主权，内除国贼"、"还我青岛"、"取消二十一条"等标语，高呼口号，并宣读了宣言。
+                                </p>
+                                <p class="content-text">
+                                    集会后，队伍按计划前往东交民巷使馆区，意图向外国公使递交说帖，但遭到军警阻拦。愤怒的学生队伍随即转向，前往位于赵家楼胡同的时任外交总长曹汝霖的住宅。学生冲入曹宅，未能找到曹汝霖，但痛打了正在曹宅的驻日公使章宗祥，并放火焚烧了曹宅，史称"火烧赵家楼"。军警随后赶到，逮捕了32名学生。
+                                </p>
+                            </div>
+
+                            <div class="subsection">
+                                <h5 class="subsection-title">1919年5月4日后：运动的扩大与胜利</h5>
+                                <p class="content-text">
+                                    学生的被捕激起了更广泛的社会抗议。5月7日，在各界压力下，被捕学生获释。但运动并未停止，6月3日、4日，更多学生走上街头演讲，遭到大规模逮捕。这促使运动进入新阶段，上海工人于6月5日举行大规模政治罢工，声援学生，"五四运动"的中心由北京转到上海，主力也由学生转变为工人。最终，北洋政府迫于巨大压力，罢免了曹汝霖、章宗祥、陆宗舆的职务，并拒绝在《巴黎和约》上签字。五四运动的直接目标得以实现。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 进步 -->
+                        <div class="revolution-section">
+                            <div class="section-subtitle">进步：马克思主义传播与中共早期组织的摇篮</div>
+                            <p class="content-text">
+                                1918年，李大钊在红楼写下《庶民的胜利》、《布尔维什主义的胜利》，首次向中国欢呼十月革命。1920年，他在此秘密组织成立了"马克思学说研究会"，这是中国最早的系统研究马克思主义的团体。
+                            </p>
+                            <p class="content-text">
+                                1920年起，李大钊在北大史学系、经济系正式开设《唯物史观》、《社会主义与社会运动》等课程。这是中国大学讲堂上首次出现系统的马克思主义理论教学，吸引了邓中夏、高君宇等大批进步青年。
+                            </p>
+                            <p class="content-text">
+                                在李大钊影响下，一批青年于此确立了信仰。毛泽东在1918年任红楼图书馆助理员期间，广泛阅读马克思主义著作。张国焘、罗章龙等也是研究会的骨干，后来成为中国共产党的早期成员。
+                            </p>
+                            <p class="content-text">
+                                1920年10月，在红楼图书馆主任室，李大钊、张申府、张国焘三人秘密成立了"北京共产党小组"。这是北京地区共产党的发端，为一年后中国共产党的成立奠定了重要的组织基础。
+                            </p>
+                        </div>
+
+                        <div class="logic-note">
+                            <p class="note-text">注：以"觉醒—探索—救亡—新生"为逻辑线。从新文化运动的"思想觉醒"（民主科学），到五四的"爱国救亡"行动，再到找到马克思主义这一"进步真理"并建立组织，最终指向中国共产党的成立与当代传承。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 人物与故事专题 -->
+            <section id="section-people" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">人物与故事专题</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <div class="people-content">
+                        <div class="people-intro">
+                            <p class="intro-text">
+                                五四大街的记忆图景，从不是孤立的建筑与事件，而是由一代代人与街道的交织共生。让我们走进五四大街大街的人物故事，看见近代人物的理想与行动、当代人物的坚守与践行。
+                            </p>
+                        </div>
+
+                        <div class="people-hero-images">
+                            <div class="hero-image-container">
+                                <img src="五四大街文化/人物故事专题/五四大街文化-人物故事-首页-近代人物.jpeg" alt="近代人物" class="hero-image">
+                            </div>
+                            <div class="hero-image-container">
+                                <img src="五四大街文化/人物故事专题/五四大街文化-人物故事-首页-当代人物.jpeg" alt="当代人物" class="hero-image">
+                            </div>
+                        </div>
+
+                        <div class="people-sections">
+                            <!-- 近代人物 -->
+                            <div class="people-category-section">
+                                <div class="category-header">
+                                    <h3 class="category-title">近代人物</h3>
+                                </div>
+                                <p class="category-intro">
+                                    在波澜壮阔的近代中国画卷中，五四大街不仅是历史事件的见证者，更是无数仁人志士理想与担当的汇聚地。这里承载着思想启蒙的火种，也镌刻着近代人物为国家命运、民族未来奔走求索的足迹。<br><br>
+                                    本板块精选的近代人物，各自以独特的方式在时代浪潮中留下深刻印记。他们中，有高举民主科学大旗的思想先驱，有以笔为刃唤醒民众的文化旗手，有投身救亡图存运动的革命志士，亦有在教育、科技等领域为国家发展奠基的实干家。<br><br>
+                                    透过他们的故事，我们既能回望近代中国从沉沦到觉醒、从迷茫到奋进的艰难历程，也能感受先辈们"以青春之我，创建青春之国家"的赤诚与豪情。让我们循着这些人物的足迹，重温那段激荡人心的岁月，汲取跨越时空的精神力量。
+                                </p>
+                                
+                                <!-- 人物知识图谱 -->
+                                <div class="knowledge-graph-container">
+                                    <img src="五四大街文化/人物故事专题/人物知识图谱.png" alt="人物知识图谱" class="knowledge-graph-image">
+                                </div>
+                                
+                                <div class="people-cards">
+                                    <!-- 李大钊 -->
+                                    <div class="person-horizontal-card">
+                                        <div class="person-image-wrapper">
+                                            <img src="五四大街文化/人物故事专题/五四大街-人物故事-图片/五四大街文化-人物故事-近代人物-李大钊.jpeg" alt="李大钊" class="person-photo">
+                                        </div>
+                                        <div class="person-details">
+                                            <h4 class="person-name">李大钊</h4>
+                                            <p class="person-role">关联建筑：北大红楼</p>
+                                            <p class="person-info">
+                                                李大钊（1889年-1927年），男，字守常，汉族，河北乐亭人，中共党员，中国共产主义运动的先驱，伟大的马克思主义者，杰出的无产阶级革命家，中国共产党的主要创始人之一。
+                                            </p>
+                                            <p class="person-story">
+                                                <strong>关联故事：</strong>1918年起他在五四大街的北大红楼担任图书馆主任，其办公场所就在此处。任职期间，他在红楼撰写《庶民的胜利》《布尔什维主义的胜利》《我的马克思主义观》等多篇传播马克思主义的文章，还秘密发起成立马克思学说研究会。五四游行时他和学生一同参与，运动爆发前后，常在此处与陈独秀等进步人士研讨，推动运动开展，红楼也成为他传播革命思想、串联进步力量的核心据点。1920年10月，他还在红楼办公室与张申府、张国焘共同组建北京历史上第一个中国共产党的党组织。
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- 陈独秀 -->
+                                    <div class="person-horizontal-card">
+                                        <div class="person-image-wrapper">
+                                            <img src="五四大街文化/人物故事专题/五四大街-人物故事-图片/五四大街文化-人物故事-近代人物-陈独秀.jpeg" alt="陈独秀" class="person-photo">
+                                        </div>
+                                        <div class="person-details">
+                                            <h4 class="person-name">陈独秀</h4>
+                                            <p class="person-role">关联建筑：北大红楼</p>
+                                            <p class="person-info">
+                                                陈独秀(1879-1942年)，新文化运动的倡导者之一，中国共产党的创始人和早期的主要领导人之一。原名庆同，字仲甫，号实庵，安徽怀宁(今属安庆市)人。
+                                            </p>
+                                            <p class="person-story">
+                                                <strong>关联故事：</strong>1917 年他任北大文科学长后，将《新青年》编辑部迁至五四大街的北大红楼，还调整杂志编辑方针，联合李大钊等组成新文化运动阵营。五四运动时，他在红楼周边主导相关舆论宣传，密切关注运动进展并指导行动。他与李大钊在红楼频繁接触研讨，共同推动运动发展，红楼也是二人携手发起思想变革、策动爱国运动的关键场所。
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- 蔡元培 -->
+                                    <div class="person-horizontal-card">
+                                        <div class="person-image-wrapper">
+                                            <img src="五四大街文化/人物故事专题/五四大街-人物故事-图片/五四大街文化-人物故事-近代人物-蔡元培.jpeg" alt="蔡元培" class="person-photo">
+                                        </div>
+                                        <div class="person-details">
+                                            <h4 class="person-name">蔡元培</h4>
+                                            <p class="person-role">关联建筑：北大红楼</p>
+                                            <p class="person-info">
+                                                蔡元培（1868年-1940年），字鹤卿，又字仲申、民友、孑民，乳名阿培，曾化名蔡振、周子余。汉族，浙江绍兴府山阴县（今浙江省绍兴市）人，祖籍浙江诸暨。中国近代民主革命家、教育家、科学家、思想家。
+                                            </p>
+                                            <p class="person-story">
+                                                <strong>关联故事：</strong>担任北大校长期间，蔡元培的办公地点就在五四大街29号的北大红楼内。他以红楼为核心推行北大改革，聘请陈独秀、李大钊、胡适等诸多新派学者来校任职任教，让北大红楼成为新旧思想碰撞的舞台，为新文化运动的开展筑牢根基。同时，红楼也是1919年五四运动学生游行的集合出发地，蔡元培所营造的思想自由氛围，为五四运动的爆发提供了重要的思想与组织条件。
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- 鲁迅 -->
+                                    <div class="person-horizontal-card">
+                                        <div class="person-image-wrapper">
+                                            <img src="五四大街文化/人物故事专题/五四大街-人物故事-图片/五四大街文化-人物故事-近代人物-鲁迅.jpeg" alt="鲁迅" class="person-photo">
+                                        </div>
+                                        <div class="person-details">
+                                            <h4 class="person-name">鲁迅</h4>
+                                            <p class="person-role">关联建筑：北大红楼</p>
+                                            <p class="person-info">
+                                                鲁迅（1881年-1936年），原名周樟寿，后改名周树人，字豫山，后改字豫才，浙江绍兴人。中国著名文学家、思想家、革命家、教育家、美术家、书法家、民主战士，新文化运动的重要参与者，中国现代文学的奠基人之一。
+                                            </p>
+                                            <p class="person-story">
+                                                <strong>关联故事：</strong>五四运动一年后，鲁迅担任北京大学讲师，曾在五四大街旁的北大红楼内讲学。他和红楼内的陈独秀、胡适等新文化运动干将相识相知、密切合作，借助《新青年》等平台发表诸多极具影响力的作品，以文学之力助推新文化运动发展，红楼也成为他传播新思想、开展文学革新活动的重要场所。
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 当代人物 -->
+                            <div class="people-category-section">
+                                <div class="category-header">
+                                    <h3 class="category-title">当代人物</h3>
+                                </div>
+                                <p class="category-intro">
+                                    百年五四大街，不仅镌刻着近代先驱"觉醒年代"的热血足迹，更在当代生长出无数续写精神薪火的鲜活身影。从守护红色地标的民警、深耕艺术传播的学者，到传递历史温度的志愿者、扎根社区服务的工作者，他们或许身份各异、领域不同，却都以赤诚与坚守，让这条街道的五四精神在新时代焕发新生。这些当代人物的故事，没有波澜壮阔的史诗叙事，却藏着最动人的坚守——是为民服务的初心，是传承精神的担当，是守护家园的温情。<br><br>
+                                    让我们透过这些平凡却闪光的故事，读懂五四大街的现在时，感受五四精神跨越时空的力量。
+                                </p>
+                                
+                                <div class="people-cards">
+                                    <!-- 郭培基 -->
+                                    <div class="person-horizontal-card">
+                                        <div class="person-image-wrapper">
+                                            <img src="五四大街文化/人物故事专题/五四大街-人物故事-图片/五四大街文化-人物故事-当代人物-郭培基、刘桂仙.jpeg" alt="郭培基" class="person-photo">
+                                        </div>
+                                        <div class="person-details">
+                                            <h4 class="person-name">郭培基</h4>
+                                            <p class="person-role">身份：悦宾饭馆老板 | 关联建筑：翠花胡同</p>
+                                            <p class="person-info">
+                                                郭培基是五四大街附近翠花胡同悦宾饭馆的老板，作为改革开放后中国第一家个体户的代表，他的故事体现了新时代五四大街人民勇于开拓、艰苦奋斗的精神，为这条历史街道增添了新的时代活力。
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- 刘桂仙 -->
+                                    <div class="person-horizontal-card">
+                                        <div class="person-image-wrapper">
+                                            <img src="五四大街文化/人物故事专题/五四大街-人物故事-图片/五四大街文化-人物故事-当代人物-郭培基、刘桂仙.jpeg" alt="刘桂仙" class="person-photo">
+                                        </div>
+                                        <div class="person-details">
+                                            <h4 class="person-name">刘桂仙</h4>
+                                            <p class="person-role">身份：悦宾饭馆老板 | 关联建筑：翠花胡同</p>
+                                            <p class="person-info">
+                                                刘桂仙与丈夫郭培基共同经营悦宾饭馆，作为改革开放后个体经济发展的见证者和参与者，她的勤劳与智慧展现了五四大街人民在新时代的精神风貌。
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- 刘开渠 -->
+                                    <div class="person-horizontal-card">
+                                        <div class="person-image-wrapper">
+                                            <img src="五四大街文化/人物故事专题/五四大街-人物故事-图片/五四大街文化-人物故事-当代人物-刘开渠.jpeg" alt="刘开渠" class="person-photo">
+                                        </div>
+                                        <div class="person-details">
+                                            <h4 class="person-name">刘开渠</h4>
+                                            <p class="person-role">身份：中国现代雕塑事业奠基人、美术教育家 | 关联建筑：中国美术馆</p>
+                                            <p class="person-info">
+                                                作为1959年中国美术馆建馆核心筹备者及1963-1993年首任馆长，他主导中国美术馆艺术定位与藏品体系搭建，将"弘扬民族文化、传递时代精神"理念融入运营，推动这座街道标志性文化建筑完善艺术功能。领导人民英雄纪念碑浮雕的创作工作，并创作其中的《胜利渡长江解放全中国》及《支援前线》《欢迎解放军》等浮雕。
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- 陈元石 -->
+                                    <div class="person-horizontal-card">
+                                        <div class="person-image-wrapper">
+                                            <img src="五四大街文化/人物故事专题/五四大街-人物故事-图片/五四大街文化-人物故事-当代人物-陈元石.png" alt="陈元石" class="person-photo">
+                                        </div>
+                                        <div class="person-details">
+                                            <h4 class="person-name">陈元石</h4>
+                                            <p class="person-role">身份：北京市公安局东城分局东华门派出所社区民警、银闸社区党委副书记，2021"北京榜样·最美警察"第二季"忠诚担当先锋" | 关联建筑：北大红楼</p>
+                                            <p class="person-info">
+                                                陈元石，从警35年始终扎根北京市东城区东华门街道辖区，以从一而终、信念如磐的坚守，成为基层警务与红色传承的典型代表。1986年，22岁的他入职东华门派出所，靠双脚走遍辖区街巷，快速掌握居民情况，获全国治保会先进个人；1997年，33岁的他接管银闸社区，化身"万事通"——记满民生联系方式、冒雨守护居民房屋、自学换锁帮群众解困，甚至在2019年突发胰腺炎后，放弃完整治疗提前返岗服务。自2008年起，他额外承担北大红楼守护工作，排查安全隐患、护航修缮工程，2021年建党百年期间保障红楼主题展览顺利开放，获国家文物局致谢；作为老党员，他常在此为青年讲述党史与五四故事，践行"红色基因传承者"的使命。他用数十年的脚踏实地，从"小陈警官"变成居民信赖的"老陈"，以守护民生、守护红色地标的双重担当，诠释了忠诚为民的警察誓言。
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- 新青年志愿者服务队 -->
+                                    <div class="person-horizontal-card">
+                                        <div class="person-image-wrapper">
+                                            <img src="五四大街文化/人物故事专题/五四大街-人物故事-图片/五四大街文化-人物故事-当代人物-北大红楼新青年志愿者服务队.jpeg" alt="北大红楼新青年志愿者服务队" class="person-photo">
+                                        </div>
+                                        <div class="person-details">
+                                            <h4 class="person-name">新青年志愿者服务队</h4>
+                                            <p class="person-role">身份：北大红楼新青年志愿者服务队 | 关联建筑：北大红楼</p>
+                                            <p class="person-info">
+                                                中国共产党早期北京革命活动纪念馆深挖红色文化精神内涵，充分发挥红色旧址历史资源优势，组建新青年志愿者服务队，讲好红色故事，传承红色基因。服务队成员一方面依托北大红楼建筑内的新文化运动、五四运动历史展陈，在五四大街沿线为游客提供导览讲解服务，细致解读红楼作为五四运动发源地的历史意义，让游人直观感受思想启蒙的精神脉络；另一方面，围绕五四大街的红色文化传播开展系列活动，如在街道广场组织五四故事分享会、在沿街社区开展红色记忆访谈等，将红楼的历史内涵延伸至整条街道的公共文化空间。北大红楼组建的"新青年志愿者服务队"现已吸纳330名志愿者，累计服务4万小时，其中17人获评北京市星级志愿者。
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 文物与文献展 -->
+            <section id="section-artifacts" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">文物与文献展</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <div class="artifacts-intro">
+                        <p class="content-text">
+                            五四运动留下了大量珍贵的文物和文献资料，这些历史见证记录了那段激情燃烧的岁月。从报纸、传单、纪念章到历史照片，每一件文物都承载着先辈们的理想与奋斗，让我们能够触摸到那段历史的温度。
+                        </p>
+                    </div>
+
+                    <div class="artifacts-gallery">
+                        <div class="artifact-card">
+                            <img src="五四大街文化/文物与文献展/五四大街文化-图片/五四大街文化-文物文献展-1919年5月4日《时事新报》的漫画.jpeg" alt="1919年5月4日《时事新报》漫画" class="artifact-image">
+                            <div class="artifact-info">
+                                <h5 class="artifact-title">1919年5月4日《时事新报》漫画</h5>
+                                <p class="artifact-desc">记录五四运动当日的时事漫画，反映当时的社会舆论</p>
+                            </div>
+                        </div>
+
+                        <div class="artifact-card">
+                            <img src="五四大街文化/文物与文献展/五四大街文化-图片/五四大街文化-文物文献展-1919年5月20日《时事新报》的漫画.jpeg" alt="1919年5月20日《时事新报》漫画" class="artifact-image">
+                            <div class="artifact-info">
+                                <h5 class="artifact-title">1919年5月20日《时事新报》漫画</h5>
+                                <p class="artifact-desc">五四运动后期的舆论反映，展现民众心声</p>
+                            </div>
+                        </div>
+
+                        <div class="artifact-card">
+                            <img src="五四大街文化/文物与文献展/五四大街文化-图片/五四大街文化-文物文献展-北京大学学生在演讲时使用的布旗（复制）.png" alt="北京大学学生演讲布旗" class="artifact-image">
+                            <div class="artifact-info">
+                                <h5 class="artifact-title">北京大学学生演讲布旗</h5>
+                                <p class="artifact-desc">学生在演讲时使用的布旗，象征爱国情怀</p>
+                            </div>
+                        </div>
+
+                        <div class="artifact-card">
+                            <img src="五四大街文化/文物与文献展/五四大街文化-图片/五四大街文化-文物文献展-五四时期的爱国传单.jpeg" alt="五四时期爱国传单" class="artifact-image">
+                            <div class="artifact-info">
+                                <h5 class="artifact-title">五四时期爱国传单</h5>
+                                <p class="artifact-desc">宣传爱国思想的传单，唤醒民众意识</p>
+                            </div>
+                        </div>
+
+                        <div class="artifact-card">
+                            <img src="五四大街文化/文物与文献展/五四大街文化-图片/五四大街文化-文物文献展-爱国纪念章1.jpeg" alt="爱国纪念章" class="artifact-image">
+                            <div class="artifact-info">
+                                <h5 class="artifact-title">爱国纪念章</h5>
+                                <p class="artifact-desc">五四运动期间的纪念章，承载爱国精神</p>
+                            </div>
+                        </div>
+
+                        <div class="artifact-card">
+                            <img src="五四大街文化/文物与文献展/五四大街文化-图片/五四大街文化-文物文献展-湘江评论.jpeg" alt="湘江评论" class="artifact-image">
+                            <div class="artifact-info">
+                                <h5 class="artifact-title">湘江评论</h5>
+                                <p class="artifact-desc">五四时期的重要刊物，传播新思想新文化</p>
+                            </div>
+                        </div>
+
+                        <div class="artifact-card">
+                            <img src="五四大街文化/文物与文献展/五四大街文化-图片/五四大街文化-文物文献展-五四时期的歌谣和传单.jpeg" alt="五四时期歌谣和传单" class="artifact-image">
+                            <div class="artifact-info">
+                                <h5 class="artifact-title">五四时期歌谣和传单</h5>
+                                <p class="artifact-desc">传播革命思想的歌谣与传单</p>
+                            </div>
+                        </div>
+
+                        <div class="artifact-card">
+                            <img src="五四大街文化/文物与文献展/五四大街文化-图片/五四大街文化-文物文献展-李大钊照片.jpeg" alt="李大钊照片" class="artifact-image">
+                            <div class="artifact-info">
+                                <h5 class="artifact-title">李大钊照片</h5>
+                                <p class="artifact-desc">记录五四运动先驱的历史影像</p>
+                            </div>
+                        </div>
+
+                        <div class="artifact-card">
+                            <img src="五四大街文化/文物与文献展/五四大街文化-图片/五四大街文化-文物文献展-历史合影.jpeg" alt="历史合影" class="artifact-image">
+                            <div class="artifact-info">
+                                <h5 class="artifact-title">历史合影</h5>
+                                <p class="artifact-desc">五四运动参与者的珍贵合影</p>
+                            </div>
+                        </div>
+
+                        <div class="artifact-card">
+                            <img src="五四大街文化/文物与文献展/五四大街文化-图片/五四大街文化-文物文献展-五四时期的漫画传单.jpeg" alt="五四时期漫画传单" class="artifact-image">
+                            <div class="artifact-info">
+                                <h5 class="artifact-title">五四时期漫画传单</h5>
+                                <p class="artifact-desc">以漫画形式宣传爱国思想的传单</p>
+                            </div>
+                        </div>
+
+                        <div class="artifact-card">
+                            <img src="五四大街文化/文物与文献展/五四大街文化-图片/五四大街文化-文物文献展-1919年5月7日，被拘捕的北京高等师范学校学生释放返校.jpeg" alt="学生释放返校" class="artifact-image">
+                            <div class="artifact-info">
+                                <h5 class="artifact-title">学生释放返校</h5>
+                                <p class="artifact-desc">记录被拘捕学生释放返校的历史时刻</p>
+                            </div>
+                        </div>
+
+                        <div class="artifact-card">
+                            <img src="五四大街文化/文物与文献展/五四大街文化-图片/五四大街文化-文物文献展-北京学生联合会的同学到街头宣传.jpeg" alt="北京学生联合会街头宣传" class="artifact-image">
+                            <div class="artifact-info">
+                                <h5 class="artifact-title">北京学生联合会街头宣传</h5>
+                                <p class="artifact-desc">学生联合会到街头宣传的历史记录</p>
+                            </div>
+                        </div>
+
+                        <div class="artifact-card">
+                            <img src="五四大街文化/文物与文献展/五四大街文化-图片/五四大街文化-文物文献展-爱国纪念章2.jpeg" alt="爱国纪念章" class="artifact-image">
+                            <div class="artifact-info">
+                                <h5 class="artifact-title">爱国纪念章</h5>
+                                <p class="artifact-desc">另一款五四运动纪念章</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 网站页脚 -->
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">联系我们</h3>
+                    <p class="footer-text">邮箱：2023202335@ruc.edu.cn</p>
+                    <p class="footer-text">地址：北京市海淀区中关村大街59号</p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">关于我们</h3>
+                    <p class="footer-text">街忆五四数字记忆项目</p>
+                    <p class="footer-text" style="font-size: 0.9rem; margin-top: 10px;">本项目组是来自中国人民大学信息资源管理学院"数字记忆建构的理论与方法"课堂的专题小组，致力于探索属于北京五四大街的独家记忆，欢迎加入我们，发现更多可能。</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2025 街忆五四·数字记忆小组 版权所有
+                </p>
+                <p class="footer-notice">
+                    网页内部分内容来源于网络，如涉及版权问题请与我们联系
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 当代大街页面 -->
+    <div id="contemporary" class="page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="brand-logo">
+                    <span class="brand-text">街忆五四</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#" onclick="navigateTo('home')" class="nav-link">首页</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('overview')" class="nav-link">五四大街总览</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('culture')" class="nav-link">五四大街文化</a></li>
+                    <li class="nav-item active"><a href="#" onclick="navigateTo('contemporary')" class="nav-link">当代大街</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('protection')" class="nav-link">大街保护与要闻</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('digital-library')" class="nav-link">数字资源库</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- 左侧固定导航栏 -->
+        <aside class="sidebar-nav">
+            <nav class="sidebar-menu">
+                <a href="#section-map" class="sidebar-link active">大街地图</a>
+                <a href="#section-civic" class="sidebar-link">市民生活</a>
+                <a href="#section-images" class="sidebar-link">当代影像</a>
+                <a href="#section-business" class="sidebar-link">大街业态</a>
+            </nav>
+        </aside>
+
+        <main class="contemporary-main-content">
+            <!-- 页面主标题 -->
+            <div class="page-hero">
+                <h1 class="page-title">当代大街</h1>
+            </div>
+
+            <!-- 大街地图 -->
+            <section id="section-map" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">大街地图</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <div class="dynamic-intro">
+                        <p class="content-text">
+                            五四大街当代街景部分链接Google Map交互，提供地图及卫星图像两种模式，并在部分点位设置全景交互地图，让您足不出户体验五四大街及其周边地标全景漫游！试着点击地图内红点获得体验～
+                        </p>
+                    </div>
+
+                    <div class="map-container">
+                        <div style="position: relative; flex: 1; min-width: 400px;">
+                            <div id="map" class="street-map"></div>
+                            <div id="pano" class="street-view">
+                                <button class="back-to-map-btn" onclick="toggleToMapView()">← 返回地图</button>
+                            </div>
+                        </div>
+                        <div class="map-controls">
+                            <h4 class="map-controls-title">地标列表</h4>
+                            <div class="landmark-buttons">
+                                <button class="landmark-btn" onclick="focusOnLandmark('pku-red-building')">北京大学红楼</button>
+                                <button class="landmark-btn" onclick="focusOnLandmark('imperial-city-park')">皇城根遗址公园</button>
+                                <button class="landmark-btn" onclick="focusOnLandmark('national-art-museum')">中国美术馆</button>
+                                <button class="landmark-btn" onclick="focusOnLandmark('wusi-street')">五四大街主街</button>
+                                <button class="landmark-btn" onclick="focusOnLandmark('yinxiang-hutong')">银匣胡同</button>
+                                <button class="landmark-btn" onclick="focusOnLandmark('shatan-south')">沙滩南巷</button>
+                            </div>
+                            <div class="map-instructions">
+                                <p class="instruction-text">💡 点击地标按钮或地图标记，地图将聚焦到该位置，并提供街景视图</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 市民生活 -->
+            <section id="section-civic" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">市民生活</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <!-- 子板块导航 -->
+                    <div class="subsection-nav">
+                        <button class="subsection-tab active" data-target="subsection-oral">口述史</button>
+                        <button class="subsection-tab" data-target="subsection-wordcloud">词云图</button>
+                    </div>
+
+                    <!-- 口述史子板块 -->
+                    <div id="subsection-oral" class="subsection-content active">
+                        <div class="oral-intro">
+                            <p class="content-text">
+                                口述史是连接过去与现在的桥梁。通过倾听那些亲历五四大街变迁的人们的声音，我们得以触摸历史的温度，感受岁月的沉淀。这里收录了四位受访者的口述档案，他们用最真挚的语言，讲述着与五四大街相关的故事与记忆。
+                            </p>
+                        </div>
+
+                        <div class="oral-histories-grid">
+                            <!-- 口述史01 - 李奶奶 -->
+                            <div class="oral-history-card">
+                                <div class="oral-card-header">
+                                    <span class="oral-icon">档案一</span>
+                                </div>
+                                <div class="oral-card-body">
+                                    <h3 class="oral-name">李奶奶</h3>
+                                    <p class="oral-location">居住地：北大红楼对面求是杂志社附近</p>
+                                    <p class="oral-age">年龄：78岁</p>
+                                    <p class="oral-summary">从小在北京长大，长期生活在五四大街及周边，见证街道变迁</p>
+                                </div>
+                                <button class="oral-read-btn" data-id="1">阅读</button>
+                            </div>
+
+                            <!-- 口述史02 - 罗爷爷 -->
+                            <div class="oral-history-card">
+                                <div class="oral-card-header">
+                                    <span class="oral-icon">档案二</span>
+                                </div>
+                                <div class="oral-card-body">
+                                    <h3 class="oral-name">罗爷爷</h3>
+                                    <p class="oral-location">居住地：沙滩南巷</p>
+                                    <p class="oral-age">年龄：61岁</p>
+                                    <p class="oral-summary">从小住在沙滩南巷，见证了皇城根的变迁</p>
+                                </div>
+                                <button class="oral-read-btn" data-id="2">阅读</button>
+                            </div>
+
+                            <!-- 口述史03 - 张爷爷 -->
+                            <div class="oral-history-card">
+                                <div class="oral-card-header">
+                                    <span class="oral-icon">档案三</span>
+                                </div>
+                                <div class="oral-card-body">
+                                    <h3 class="oral-name">张爷爷</h3>
+                                    <p class="oral-location">居住地：中国美术馆附近</p>
+                                    <p class="oral-age">年龄：70岁以上</p>
+                                    <p class="oral-summary">从西城区鼓楼附近搬来，在五四大街居住60余年</p>
+                                </div>
+                                <button class="oral-read-btn" data-id="3">阅读</button>
+                            </div>
+
+                            <!-- 口述史04 - 邹奶奶 -->
+                            <div class="oral-history-card">
+                                <div class="oral-card-header">
+                                    <span class="oral-icon">档案四</span>
+                                </div>
+                                <div class="oral-card-body">
+                                    <h3 class="oral-name">邹奶奶</h3>
+                                    <p class="oral-location">居住地：中国美术馆附近</p>
+                                    <p class="oral-age">年龄：56岁</p>
+                                    <p class="oral-summary">随爱人居住40多年，见证五四大街的社区生活变化</p>
+                                </div>
+                                <button class="oral-read-btn" data-id="4">阅读</button>
+                            </div>
+                        </div>
+                        <!-- 口述史使用声明 -->
+                        <div class="oral-disclaimer">
+                            <p class="disclaimer-text">以上公开口述史内容均已在受访者知情及允许情况下公开，本网站制作方获得四位受访者签字允许。</p>
+                        </div>
+                    </div>
+
+                    <!-- 词云图子板块 -->
+                    <div id="subsection-wordcloud" class="subsection-content">
+                        <div class="oral-additional-intro">
+                            <p class="content-text">
+                                五四大街也是一代又一代人生活成长的家园。我们脚下的每一块砖，路旁的每一棵树，都曾见证过日常的晨昏、邻里的寒暄与时代悄然变迁的痕迹。为留存这份正在流动的城市记忆，我们寻访了数位长年居住于此的老街坊。在他们的讲述里，我们可以聆听到五四大街几十年间最真实的变迁故事，感受到五四大街历史意蕴背后的生活气息。五四大街上的建筑与故事，和合作社里的油盐酱醋、夏日树下乘凉的棋局、走街串巷的三轮车一起，共同构成了这条街鲜活的生活图景。
+                            </p>
+                        </div>
+
+                        <!-- 口述史词云图 -->
+                        <div class="oral-wordcloud">
+                            <img src="当代大街/口述史/口述史词云图.png" alt="口述史词云图" class="wordcloud-image">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 原始口述史部分（保留以兼容现有JS逻辑） -->
+            <section id="section-oral" class="content-section" style="display: none;">
+                <div class="section-header">
+                    <h2 class="section-title">口述史</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="section-header">
+                    <h2 class="section-title">口述史</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <div class="oral-intro">
+                        <p class="content-text">
+                            口述史是连接过去与现在的桥梁。通过倾听那些亲历五四大街变迁的人们的声音，我们得以触摸历史的温度，感受岁月的沉淀。这里收录了四位受访者的口述档案，他们用最真挚的语言，讲述着与五四大街相关的故事与记忆。
+                        </p>
+                    </div>
+
+                    <div class="oral-histories-grid">
+                        <!-- 口述史01 - 李奶奶 -->
+                        <div class="oral-history-card">
+                            <div class="oral-card-header">
+                                <span class="oral-icon">档案一</span>
+                            </div>
+                            <div class="oral-card-body">
+                                <h3 class="oral-name">李奶奶</h3>
+                                <p class="oral-location">居住地：北大红楼对面求是杂志社附近</p>
+                                <p class="oral-age">年龄：78岁</p>
+                                <p class="oral-summary">从小在北京长大，长期生活在五四大街及周边，见证街道变迁</p>
+                            </div>
+                            <button class="oral-read-btn" data-id="1">阅读</button>
+                        </div>
+
+                        <!-- 口述史02 - 罗爷爷 -->
+                        <div class="oral-history-card">
+                            <div class="oral-card-header">
+                                <span class="oral-icon">档案二</span>
+                            </div>
+                            <div class="oral-card-body">
+                                <h3 class="oral-name">罗爷爷</h3>
+                                <p class="oral-location">居住地：沙滩南巷</p>
+                                <p class="oral-age">年龄：61岁</p>
+                                <p class="oral-summary">从小住在沙滩南巷，见证了皇城根的变迁</p>
+                            </div>
+                            <button class="oral-read-btn" data-id="2">阅读</button>
+                        </div>
+
+                        <!-- 口述史03 - 张爷爷 -->
+                        <div class="oral-history-card">
+                            <div class="oral-card-header">
+                                <span class="oral-icon">档案三</span>
+                            </div>
+                            <div class="oral-card-body">
+                                <h3 class="oral-name">张爷爷</h3>
+                                <p class="oral-location">居住地：中国美术馆附近</p>
+                                <p class="oral-age">年龄：70岁以上</p>
+                                <p class="oral-summary">从西城区鼓楼附近搬来，在五四大街居住60余年</p>
+                            </div>
+                            <button class="oral-read-btn" data-id="3">阅读</button>
+                        </div>
+
+                        <!-- 口述史04 - 邹奶奶 -->
+                        <div class="oral-history-card">
+                            <div class="oral-card-header">
+                                <span class="oral-icon">档案四</span>
+                            </div>
+                            <div class="oral-card-body">
+                                <h3 class="oral-name">邹奶奶</h3>
+                                <p class="oral-location">居住地：中国美术馆附近</p>
+                                <p class="oral-age">年龄：56岁</p>
+                                <p class="oral-summary">随爱人居住40多年，见证五四大街的社区生活变化</p>
+                            </div>
+                            <button class="oral-read-btn" data-id="4">阅读</button>
+                        </div>
+                    </div>
+
+                    <!-- 口述史介绍 -->
+                    <div class="oral-additional-intro">
+                        <p class="content-text">
+                            五四大街也是一代又一代人生活成长的家园。我们脚下的每一块砖，路旁的每一棵树，都曾见证过日常的晨昏、邻里的寒暄与时代悄然变迁的痕迹。为留存这份正在流动的城市记忆，我们寻访了数位长年居住于此的老街坊。在他们的讲述里，我们可以聆听到五四大街几十年间最真实的变迁故事，感受到五四大街历史意蕴背后的生活气息。五四大街上的建筑与故事，和合作社里的油盐酱醋、夏日树下乘凉的棋局、走街串巷的三轮车一起，共同构成了这条街鲜活的生活图景。
+                        </p>
+                    </div>
+
+                    <!-- 口述史词云图 -->
+                    <div class="oral-wordcloud">
+                        <img src="当代大街/口述史/口述史词云图.png" alt="口述史词云图" class="wordcloud-image">
+                    </div>
+                    <!-- 口述史使用声明 -->
+                    <div class="oral-disclaimer">
+                        <p class="disclaimer-text">以上公开口述史内容均已在受访者知情及允许情况下公开，本网站制作方获得四位受访者签字允许。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 当代影像 -->
+            <section id="section-images" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">当代影像</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <div class="contemporary-images-intro">
+                        <p class="content-text">
+                            当代影像以视觉化的方式记录了五四大街的今昔变迁。通过历史照片、影像资料与当代街景的对比，我们得以直观感受这条街道在不同时代的风貌变化。
+                        </p>
+                    </div>
+
+                    <!-- 地标导航和图片展示 -->
+                    <div class="images-layout-container">
+                        <!-- 左侧地标导航栏 -->
+                        <aside class="landmark-sidebar">
+                            <h3 class="landmark-sidebar-title">地标索引</h3>
+                            <nav class="landmark-nav">
+                                <button class="landmark-nav-item active" data-location="pku-red-building">
+                                    <span class="landmark-icon">🏛️</span>
+                                    <span class="landmark-name">北京大学红楼</span>
+                                </button>
+                                <button class="landmark-nav-item" data-location="national-art-museum">
+                                    <span class="landmark-icon">🎨</span>
+                                    <span class="landmark-name">中国美术馆</span>
+                                </button>
+                                <button class="landmark-nav-item" data-location="street">
+                                    <span class="landmark-icon">🛣️</span>
+                                    <span class="landmark-name">大街道路</span>
+                                </button>
+                                <button class="landmark-nav-item" data-location="imperial-city-park">
+                                    <span class="landmark-icon">🌳</span>
+                                    <span class="landmark-name">皇城根遗址</span>
+                                </button>
+                                <button class="landmark-nav-item" data-location="hutong">
+                                    <span class="landmark-icon">🏠</span>
+                                    <span class="landmark-name">胡同</span>
+                                </button>
+                            </nav>
+                        </aside>
+
+                        <!-- 右侧图片展示区域 -->
+                        <main class="images-gallery">
+                            <div class="gallery-header">
+                                <h3 class="gallery-title" id="gallery-title">北京大学红楼</h3>
+                                <p class="gallery-description" id="gallery-description">
+                                    北京大学红楼是中国近代史上的重要建筑，见证了五四运动等重大历史事件。这里收藏了众多珍贵的历史文物和文献资料。
+                                </p>
+                            </div>
+
+                            <!-- 图片加载状态 -->
+                            <div class="images-loading" id="images-loading">
+                                <p>正在加载图片...</p>
+                            </div>
+
+                            <!-- 图片网格 -->
+                            <div class="images-grid" id="images-grid">
+                                <!-- 图片将通过JavaScript动态加载 -->
+                            </div>
+                        </main>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 网站页脚 -->
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">联系我们</h3>
+                    <p class="footer-text">邮箱：2023202335@ruc.edu.cn</p>
+                    <p class="footer-text">地址：北京市海淀区中关村大街59号</p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">关于我们</h3>
+                    <p class="footer-text">街忆五四数字记忆项目</p>
+                    <p class="footer-text" style="font-size: 0.9rem; margin-top: 10px;">本项目组是来自中国人民大学信息资源管理学院"数字记忆建构的理论与方法"课堂的专题小组，致力于探索属于北京五四大街的独家记忆，欢迎加入我们，发现更多可能。</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2025 街忆五四·数字记忆小组 版权所有
+                </p>
+                <p class="footer-notice">
+                    网页内部分内容来源于网络，如涉及版权问题请与我们联系
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 大街保护页面 -->
+    <div id="protection" class="page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="brand-logo">
+                    <span class="brand-text">街忆五四</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#" onclick="navigateTo('home')" class="nav-link">首页</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('overview')" class="nav-link">五四大街总览</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('culture')" class="nav-link">五四大街文化</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('contemporary')" class="nav-link">当代大街</a></li>
+                    <li class="nav-item active"><a href="#" onclick="navigateTo('protection')" class="nav-link current">大街保护与要闻</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('digital-library')" class="nav-link">数字资源库</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- 左侧固定导航栏 -->
+        <aside class="sidebar-nav">
+            <nav class="sidebar-menu">
+                <a href="#section-protection-policy" class="sidebar-link active">保护政策</a>
+                <a href="#section-academic-research" class="sidebar-link">基础研究</a>
+                <a href="#section-news" class="sidebar-link">大街要闻</a>
+            </nav>
+        </aside>
+
+        <main class="protection-main-content">
+            <!-- 页面主标题 -->
+            <div class="page-hero">
+                <h1 class="page-title">大街保护与要闻</h1>
+            </div>
+
+            <!-- 保护介绍 -->
+            <div class="protection-intro">
+                <p class="protection-intro-text">
+                    五四大街作为北京历史文化街区的重要组成部分，承载着丰富的历史记忆和文化价值。为了保护和传承这条街道的历史文化遗产，国家和地方政府制定了一系列保护政策和法规，同时学术界也进行了大量的基础研究工作。
+                </p>
+                <p class="protection-intro-text">
+                    本板块收录了五四大街保护的相关政策法规和学术研究成果，通过了解这些内容，我们可以更好地理解五四大街的保护意义和保护措施。
+                </p>
+            </div>
+
+            <!-- 保护政策 -->
+            <section id="section-protection-policy" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">保护政策</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <!-- 政策列表 -->
+                    <div class="protection-list">
+                        <!-- 政策1 -->
+                        <div class="protection-item">
+                            <div class="protection-item-header">
+                                <div class="policy-icon">📜</div>
+                                <div class="policy-title-section">
+                                    <h3 class="policy-title">《北京旧城25片历史文化保护区保护规划》</h3>
+                                    <div class="policy-year">2002年</div>
+                                </div>
+                            </div>
+                            <p class="protection-description">
+                                这是五四大街保护最根本的政策依据。该规划将"五四大街"明确划定为旧皇城内的14片历史文化保护区之一，确立了其法律保护地位，奠定了后续所有保护工作的基础。
+                            </p>
+                            <button class="protection-read-btn" onclick="window.open('https://news.sina.com.cn/c/2002-09-19/0407732151.html', '_blank')">
+                                <span>点击阅读全文</span>
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+
+                        <!-- 政策2 -->
+                        <div class="protection-item">
+                            <div class="protection-item-header">
+                                <div class="policy-icon">🏛️</div>
+                                <div class="policy-title-section">
+                                    <h3 class="policy-title">《五四大街北大红楼周边整体环境提升设计》</h3>
+                                    <div class="policy-year">2021年</div>
+                                </div>
+                            </div>
+                            <p class="protection-description">
+                                规划以五四大街为核心研究范围，沿街区域为重点，贯彻首都功能核心区控规和老城整体保护要求，对北大红楼及周边革命旧址环境进行整治提升，旨在强化其作为中国共产党早期北京革命活动历史见证地的整体风貌。
+                            </p>
+                            <button class="protection-read-btn" onclick="window.open('https://www.163.com/dy/article/GDRV73D90519C1CN.html', '_blank')">
+                                <span>点击阅读全文</span>
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+
+                        <!-- 政策3 -->
+                        <div class="protection-item">
+                            <div class="protection-item-header">
+                                <div class="policy-icon">📋</div>
+                                <div class="policy-title-section">
+                                    <h3 class="policy-title">《东四三条至八条历史文化街区保护规划（2023年—2035年）》</h3>
+                                    <div class="policy-year">2023年</div>
+                                </div>
+                            </div>
+                            <p class="protection-description">
+                                该规划将五四大街所在的区域纳入整体保护范围，明确了"严格保护整齐有序、平缓开阔的空间格局，禁止'大拆大建'"等原则，并对街巷空间、建筑界面、高度控制等提出具体保护要求。
+                            </p>
+                            <button class="protection-read-btn" onclick="window.open('https://www.beijing.gov.cn/hudong/gfxwjzj/qjzjxx/202504/P020250417415995633374.pdf', '_blank')">
+                                <span>点击阅读全文</span>
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 基础研究 -->
+            <section id="section-academic-research" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">基础研究</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <!-- 研究列表 -->
+                    <div class="protection-list">
+                        <!-- 研究1 -->
+                        <div class="protection-item">
+                            <div class="protection-item-header">
+                                <div class="policy-icon">📚</div>
+                                <div class="policy-title-section">
+                                    <h3 class="policy-title">《五四大街北大红楼周边整体环境提升设计》</h3>
+                                    <div class="policy-year">2021年</div>
+                                </div>
+                            </div>
+                            <p class="protection-description">
+                                由清华同衡遗产四所完成的设计研究。该规划以五四大街为核心研究范围，重点提升沿街区域，旨在贯彻北京核心区控规与老城整体保护要求，通过环境整治提升来烘托北大红楼作为建党百年献礼工程的历史地位。
+                            </p>
+                            <button class="protection-read-btn" onclick="window.open('https://www.163.com/dy/article/GDRV73D90519C1CN.html', '_blank')">
+                                <span>点击阅读全文</span>
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+
+                        <!-- 研究2 -->
+                        <div class="protection-item">
+                            <div class="protection-item-header">
+                                <div class="policy-icon">🎓</div>
+                                <div class="policy-title-section">
+                                    <h3 class="policy-title">《北大红楼：红色文化浸润青年学子》</h3>
+                                    <div class="policy-year">2023年</div>
+                                </div>
+                            </div>
+                            <p class="protection-description">
+                                文章总结了北大红楼（位于五四大街）作为革命活动纪念馆的运营与研究实践。指出其通过课题研究、家庭研学、志愿服务等形式，探索红色文化对青年群体的浸润与教育模式，年均接待大量参观者，其中半数为年轻人。
+                            </p>
+                            <button class="protection-read-btn" onclick="window.open('https://news.qq.com/rain/a/20251015A067IH00', '_blank')">
+                                <span>点击阅读全文</span>
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 大街要闻 -->
+            <section id="section-news" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">大街要闻</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <!-- 要闻列表 -->
+                    <div class="protection-list">
+                        <!-- 要闻1 -->
+                        <div class="protection-item">
+                            <div class="protection-item-header">
+                                <div class="policy-icon">📰</div>
+                                <div class="policy-title-section">
+                                    <h3 class="policy-title">北京五四大街秋景怡人 市民出游赏秋</h3>
+                                    <div class="policy-year">2025年10月27日</div>
+                                </div>
+                            </div>
+                            <p class="protection-description">
+                                10月26日天气晴好，众多市民前往五四大街欣赏秋日景色，度过周末。
+                            </p>
+                            <button class="protection-read-btn" onclick="window.open('https://slide.news.sina.com.cn/slide_1_91802_613480.html#p=1', '_blank')">
+                                <span>点击阅读全文</span>
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+
+                        <!-- 要闻2 -->
+                        <div class="protection-item">
+                            <div class="protection-item-header">
+                                <div class="policy-icon">📰</div>
+                                <div class="policy-title-section">
+                                    <h3 class="policy-title">北京五四大街秋色成网红打卡地</h3>
+                                    <div class="policy-year">2025年10月23日</div>
+                                </div>
+                            </div>
+                            <p class="protection-description">
+                                五四大街因秋色吸引大量游客，现场设置隔离围栏和警戒线以保障安全，但仍有人翻越拍照；同时大客流导致路段严重拥堵。
+                            </p>
+                            <button class="protection-read-btn" onclick="window.open('http://finance.sina.com.cn/jjxw/2025-10-22/doc-infuupri7849024.shtml', '_blank')">
+                                <span>点击阅读全文</span>
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 网站页脚 -->
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">联系我们</h3>
+                    <p class="footer-text">邮箱：2023202335@ruc.edu.cn</p>
+                    <p class="footer-text">地址：北京市海淀区中关村大街59号</p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">关于我们</h3>
+                    <p class="footer-text">街忆五四数字记忆项目</p>
+                    <p class="footer-text" style="font-size: 0.9rem; margin-top: 10px;">本项目组是来自中国人民大学信息资源管理学院"数字记忆建构的理论与方法"课堂的专题小组，致力于探索属于北京五四大街的独家记忆，欢迎加入我们，发现更多可能。</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2025 街忆五四·数字记忆小组 版权所有
+                </p>
+                <p class="footer-notice">
+                    网页内部分内容来源于网络，如涉及版权问题请与我们联系
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 数字资源库页面 -->
+    <div id="digital-library" class="page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="brand-logo">
+                    <span class="brand-text">街忆五四</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#" onclick="navigateTo('home')" class="nav-link">首页</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('overview')" class="nav-link">五四大街总览</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('culture')" class="nav-link">五四大街文化</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('contemporary')" class="nav-link">当代大街</a></li>
+                    <li class="nav-item"><a href="#" onclick="navigateTo('protection')" class="nav-link">大街保护与要闻</a></li>
+                    <li class="nav-item active"><a href="#" onclick="navigateTo('digital-library')" class="nav-link current">数字资源库</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- 左侧固定导航栏 -->
+        <aside class="sidebar-nav">
+            <nav class="sidebar-menu">
+                <a href="#section-promo-video" class="sidebar-link active">街忆五四宣传片</a>
+                <a href="#section-historical" class="sidebar-link">历史文献资料</a>
+                <a href="#section-modern-photos" class="sidebar-link">现代照片集</a>
+                <a href="#section-forum" class="sidebar-link">五四论坛</a>
+            </nav>
+        </aside>
+
+        <main class="digital-library-main-content">
+            <!-- 页面主标题 -->
+            <div class="page-hero">
+                <h1 class="page-title">数字资源库</h1>
+            </div>
+
+            <!-- 页面引言 -->
+            <div class="library-intro">
+                <p class="intro-text">
+                    欢迎来到五四大街数字资源库。这里汇集了珍贵的历史影像、文献资料、现代照片展示以及学术交流平台。我们致力于通过数字化手段，保护和传承五四运动与五四大街的历史文化记忆，让更多人能够便捷地访问和了解这段重要的历史。
+                </p>
+            </div>
+
+            <!-- 街忆五四宣传片 -->
+            <section id="section-promo-video" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">街忆五四宣传片</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <div class="video-container">
+                        <div class="video-wrapper">
+                            <video id="promoVideo" controls preload="metadata" poster="">
+                                <source src="数字资源库 (2)/五四大街宣传片/五四大街宣传片.mp4" type="video/mp4">
+                                您的浏览器不支持视频播放，请升级浏览器或使用Chrome、Firefox等现代浏览器。
+                            </video>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">五四大街宣传片</h3>
+                            <p class="video-description">
+                                本片全景式展现了五四大街的历史风貌与当代活力，从北大红楼的红砖墙到景山公园的秋日银杏，从五四运动的激荡岁月到今日的文化传承，带您漫步这条承载百年记忆的历史文化名街。
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- 版权声明 -->
+                    <div class="copyright-notice">
+                        <p class="copyright-text">📺 部分影像资源来源于网络，如涉及版权问题请联系我们</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 历史文献资料 -->
+            <section id="section-historical" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">历史文献资料</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <div class="historical-photos-gallery">
+                        <!-- 旧时照片列表 -->
+                        <div class="photo-card">
+                            <img src="数字资源库 (2)/旧时照片/1919年，李大钊在《新青年》第六卷第五、六号上发表的《我的马克思主义观》，系统地阐述了马克思主义理论的三个部分。这是马克思主义在中国广泛传播过程中极为重要的一篇文章。.jpg" alt="我的马克思主义观" class="photo-image">
+                            <div class="photo-info">
+                                <h5 class="photo-title">我的马克思主义观</h5>
+                                <p class="photo-desc">1919年李大钊在《新青年》发表的马克思主义理论文章</p>
+                            </div>
+                        </div>
+
+                        <div class="photo-card">
+                            <img src="数字资源库 (2)/旧时照片/1921年北大红楼远景.jpg" alt="北大红楼远景" class="photo-image">
+                            <div class="photo-info">
+                                <h5 class="photo-title">北大红楼远景</h5>
+                                <p class="photo-desc">1921年拍摄的北大红楼远景照片</p>
+                            </div>
+                        </div>
+
+                        <div class="photo-card">
+                            <img src="数字资源库 (2)/旧时照片/《北京大学日刊》中与马克思主义理论课程相关的布告.jpg" alt="北京大学日刊" class="photo-image">
+                            <div class="photo-info">
+                                <h5 class="photo-title">北京大学日刊</h5>
+                                <p class="photo-desc">北京大学日刊中与马克思主义理论课程相关的布告</p>
+                            </div>
+                        </div>
+
+                        <div class="photo-card">
+                            <img src="数字资源库 (2)/旧时照片/《学报官报》 刊载有废科举、推广师范的《学报官报》.jpg" alt="学报官报" class="photo-image">
+                            <div class="photo-info">
+                                <h5 class="photo-title">学报官报</h5>
+                                <p class="photo-desc">刊载有废科举、推广师范内容的学报官报</p>
+                            </div>
+                        </div>
+
+                        <div class="photo-card">
+                            <img src="数字资源库 (2)/旧时照片/《每周评论》1919年5月18日刊发的《北京学界全体宣言》.jpg" alt="每周评论" class="photo-image">
+                            <div class="photo-info">
+                                <h5 class="photo-title">每周评论</h5>
+                                <p class="photo-desc">1919年5月18日刊发的北京学界全体宣言</p>
+                            </div>
+                        </div>
+
+                        <div class="photo-card">
+                            <img src="数字资源库 (2)/旧时照片/北京大学学生分组在街头演讲，张贴标语.png" alt="学生街头演讲" class="photo-image">
+                            <div class="photo-info">
+                                <h5 class="photo-title">学生街头演讲</h5>
+                                <p class="photo-desc">北京大学学生分组在街头演讲，张贴标语</p>
+                            </div>
+                        </div>
+
+                        <div class="photo-card">
+                            <img src="数字资源库 (2)/旧时照片/北京大学的五四游行队伍.jpg" alt="五四游行队伍" class="photo-image">
+                            <div class="photo-info">
+                                <h5 class="photo-title">五四游行队伍</h5>
+                                <p class="photo-desc">北京大学的五四游行队伍历史照片</p>
+                            </div>
+                        </div>
+
+                        <div class="photo-card">
+                            <img src="数字资源库 (2)/旧时照片/北大学生起草的五四运动宣言1.jpg" alt="五四运动宣言1" class="photo-image">
+                            <div class="photo-info">
+                                <h5 class="photo-title">五四运动宣言</h5>
+                                <p class="photo-desc">北大学生起草的五四运动宣言手稿</p>
+                            </div>
+                        </div>
+
+                        <div class="photo-card">
+                            <img src="数字资源库 (2)/旧时照片/北大学生起草的五四运动宣言2.jpg" alt="五四运动宣言2" class="photo-image">
+                            <div class="photo-info">
+                                <h5 class="photo-title">五四运动宣言</h5>
+                                <p class="photo-desc">北大学生起草的五四运动宣言另一版本</p>
+                            </div>
+                        </div>
+
+                        <div class="photo-card">
+                            <img src="数字资源库 (2)/旧时照片/学生散发的《青年救国雪耻团特刊》.png" alt="青年救国雪耻团特刊" class="photo-image">
+                            <div class="photo-info">
+                                <h5 class="photo-title">青年救国雪耻团特刊</h5>
+                                <p class="photo-desc">学生散发的青年救国雪耻团特刊</p>
+                            </div>
+                        </div>
+
+                        <div class="photo-card">
+                            <img src="数字资源库 (2)/旧时照片/画作《马克思学说研究会》（北京大学校史馆藏，校友李雄范创作）.jpg" alt="马克思学说研究会" class="photo-image">
+                            <div class="photo-info">
+                                <h5 class="photo-title">马克思学说研究会</h5>
+                                <p class="photo-desc">北京大学校史馆藏画作，校友李雄范创作</p>
+                            </div>
+                        </div>
+
+                        <div class="photo-card">
+                            <img src="数字资源库 (2)/旧时照片/红楼一层的图书馆主任室.jpg" alt="图书馆主任室" class="photo-image">
+                            <div class="photo-info">
+                                <h5 class="photo-title">图书馆主任室</h5>
+                                <p class="photo-desc">红楼一层的图书馆主任室历史照片</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 现代照片集 -->
+            <section id="section-modern-photos" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">现代照片集</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <div class="modern-photos-gallery">
+                        <!-- 照片分类标签 -->
+                        <div class="photo-categories">
+                            <button class="category-btn active" onclick="filterPhotos('all')">全部</button>
+                            <button class="category-btn" onclick="filterPhotos('北大红楼')">北大红楼</button>
+                            <button class="category-btn" onclick="filterPhotos('中国美术馆')">中国美术馆</button>
+                            <button class="category-btn" onclick="filterPhotos('大街道路')">大街道路</button>
+                            <button class="category-btn" onclick="filterPhotos('皇城根遗址')">皇城根遗址</button>
+                            <button class="category-btn" onclick="filterPhotos('胡同')">胡同</button>
+                        </div>
+
+                        <!-- 照片网格 -->
+                        <div class="modern-photos-grid" id="modernPhotosGrid">
+                            <!-- 北大红楼 -->
+                            <div class="modern-photo-item" data-category="北大红楼">
+                                <img src="数字资源库 (2)/现代照片/北大红楼/北大红楼内景1楼-01-1119-汤摄.JPG" alt="北大红楼内景1楼" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">北大红楼内景1楼</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="北大红楼">
+                                <img src="数字资源库 (2)/现代照片/北大红楼/北大红楼内景1楼-03-1119-汤摄.JPG" alt="北大红楼内景1楼" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">北大红楼内景1楼</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="北大红楼">
+                                <img src="数字资源库 (2)/现代照片/北大红楼/北大红楼内景1楼-04-1119-柯摄.JPG" alt="北大红楼内景1楼" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">北大红楼内景1楼</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="北大红楼">
+                                <img src="数字资源库 (2)/现代照片/北大红楼/北大红楼内景2楼-07-1119-汤摄.JPG" alt="北大红楼内景2楼" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">北大红楼内景2楼</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="北大红楼">
+                                <img src="数字资源库 (2)/现代照片/北大红楼/北大红楼内景2楼-09-1119-汤摄.JPG" alt="北大红楼内景2楼" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">北大红楼内景2楼</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="北大红楼">
+                                <img src="数字资源库 (2)/现代照片/北大红楼/北大红楼外景-01-1119-汤摄.JPG" alt="北大红楼外景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">北大红楼外景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="北大红楼">
+                                <img src="数字资源库 (2)/现代照片/北大红楼/北大红楼外景-02-1119-汤摄.JPG" alt="北大红楼外景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">北大红楼外景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="北大红楼">
+                                <img src="数字资源库 (2)/现代照片/北大红楼/北大红楼外景-03-1119-汤摄.JPG" alt="北大红楼外景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">北大红楼外景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="北大红楼">
+                                <img src="数字资源库 (2)/现代照片/北大红楼/北大红楼外景-04-1119-柯摄.JPG" alt="北大红楼外景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">北大红楼外景</h5>
+                                </div>
+                            </div>
+
+                            <!-- 中国美术馆 -->
+                            <div class="modern-photo-item" data-category="中国美术馆">
+                                <img src="数字资源库 (2)/现代照片/中国美术馆/美术馆雕塑.jpeg" alt="美术馆雕塑" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">美术馆雕塑</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="中国美术馆">
+                                <img src="数字资源库 (2)/现代照片/中国美术馆/美术馆内景.jpeg" alt="美术馆内景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">美术馆内景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="中国美术馆">
+                                <img src="数字资源库 (2)/现代照片/中国美术馆/美术馆外观1.jpeg" alt="美术馆外观1" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">美术馆外观</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="中国美术馆">
+                                <img src="数字资源库 (2)/现代照片/中国美术馆/中国美术馆外景-03-1119-柯摄.JPG" alt="中国美术馆外景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">中国美术馆外景</h5>
+                                </div>
+                            </div>
+
+                            <!-- 大街道路 -->
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-01-1119-汤摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-02-1119-汤摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-03-1119-汤摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-04-1119-汤摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-05-1119-汤摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-06-1119-汤摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-07-1119-汤摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-08-1119-汤摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-09-1119-汤摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-10-1119-汤摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-11-1119-汤摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-12-1119-汤摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-13-1119-柯摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-13-1203-汤摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-14-1119-柯摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-15-1119-柯摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-16-1119-柯摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="大街道路">
+                                <img src="数字资源库 (2)/现代照片/大街道路/五四大街街景-17-1119-柯摄.JPG" alt="五四大街街景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">五四大街街景</h5>
+                                </div>
+                            </div>
+
+                            <!-- 皇城根遗址 -->
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园标识-12-1203-王摄.jpeg" alt="皇城根遗址公园标识" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园标识</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园红墙-17-1203-王摄..jpeg" alt="皇城根遗址公园红墙" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园红墙</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园景色-01-1203-汤摄.JPG" alt="皇城根遗址公园景色" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园景色</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园景色-02-1203-汤摄.JPG" alt="皇城根遗址公园景色" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园景色</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园景色-03-1203-汤摄.JPG" alt="皇城根遗址公园景色" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园景色</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园景色-04-1203-汤摄.JPG" alt="皇城根遗址公园景色" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园景色</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园景色-05-1203-汤摄.JPG" alt="皇城根遗址公园景色" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园景色</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园景色-06-1203-汤摄.JPG" alt="皇城根遗址公园景色" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园景色</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园景色-07-1203-汤摄.JPG" alt="皇城根遗址公园景色" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园景色</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园景色-08-1203-汤摄.JPG" alt="皇城根遗址公园景色" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园景色</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园景色-09-1203-汤摄.JPG" alt="皇城根遗址公园景色" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园景色</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园景色-10-1203-汤摄.JPG" alt="皇城根遗址公园景色" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园景色</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园景色-11-1203-汤摄.JPG" alt="皇城根遗址公园景色" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园景色</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园居民生活-14-1203-王摄..jpeg" alt="皇城根遗址公园居民生活" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园居民生活</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园居民生活-15-1203-王摄..jpeg" alt="皇城根遗址公园居民生活" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园居民生活</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园树枝-16-1203-王摄..jpeg" alt="皇城根遗址公园树枝" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园树枝</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园沿路大街-12-1203-王摄..jpeg" alt="皇城根遗址公园沿路大街" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园沿路大街</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="皇城根遗址">
+                                <img src="数字资源库 (2)/现代照片/皇城根遗址/皇城根遗址公园沿路胡同-13-1203-王摄..jpeg" alt="皇城根遗址公园沿路胡同" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">皇城根遗址公园沿路胡同</h5>
+                                </div>
+                            </div>
+
+                            <!-- 胡同 -->
+                            <div class="modern-photo-item" data-category="胡同">
+                                <img src="数字资源库 (2)/现代照片/胡同/沙滩南巷巷景-01-1119-汤摄.JPG" alt="沙滩南巷巷景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">沙滩南巷巷景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="胡同">
+                                <img src="数字资源库 (2)/现代照片/胡同/沙滩南巷巷景-02-1119-汤摄.JPG" alt="沙滩南巷巷景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">沙滩南巷巷景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="胡同">
+                                <img src="数字资源库 (2)/现代照片/胡同/沙滩南巷巷景-03-1119-汤摄.JPG" alt="沙滩南巷巷景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">沙滩南巷巷景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="胡同">
+                                <img src="数字资源库 (2)/现代照片/胡同/沙滩南巷巷景-04-1203-汤摄.JPG" alt="沙滩南巷巷景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">沙滩南巷巷景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="胡同">
+                                <img src="数字资源库 (2)/现代照片/胡同/沙滩南巷巷景-05-1203-汤摄.JPG" alt="沙滩南巷巷景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">沙滩南巷巷景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="胡同">
+                                <img src="数字资源库 (2)/现代照片/胡同/沙滩南巷巷景-06-1119-柯摄.JPG" alt="沙滩南巷巷景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">沙滩南巷巷景</h5>
+                                </div>
+                            </div>
+                            <div class="modern-photo-item" data-category="胡同">
+                                <img src="数字资源库 (2)/现代照片/胡同/沙滩南巷巷景-07-1119-柯摄.JPG" alt="沙滩南巷巷景" class="modern-photo-img">
+                                <div class="modern-photo-overlay">
+                                    <h5 class="modern-photo-title">沙滩南巷巷景</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 五四论坛 -->
+            <section id="section-forum" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">五四论坛</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="content-body">
+                    <div class="forum-container">
+                        <!-- 论坛发帖区域 -->
+                        <div class="forum-post-section">
+                            <h3 class="forum-section-title">发表新帖</h3>
+                            <div class="post-form">
+                                <div class="form-group">
+                                    <input type="text" id="postTitle" class="form-input" placeholder="帖子标题">
+                                </div>
+                                <div class="form-group">
+                                    <select id="postCategory" class="form-select">
+                                        <option value="学术讨论">学术讨论</option>
+                                        <option value="Citywalk分享">Citywalk分享</option>
+                                        <option value="历史探讨">历史探讨</option>
+                                        <option value="文化传承">文化传承</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <textarea id="postContent" class="form-textarea" placeholder="分享您的想法..."></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button class="submit-post-btn" onclick="submitPost()">发布帖子</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 帖子列表 -->
+                        <div class="forum-posts-list">
+                            <h3 class="forum-section-title">最新讨论</h3>
+
+                            <!-- 帖子1 -->
+                            <div class="forum-post">
+                                <div class="post-header">
+                                    <div class="post-author">
+                                        <div class="author-avatar">📚</div>
+                                        <div class="author-info">
+                                            <span class="author-name">历史学者_李明</span>
+                                            <span class="post-category">学术讨论</span>
+                                        </div>
+                                    </div>
+                                    <div class="post-time">2025-01-10 14:30</div>
+                                </div>
+                                <div class="post-content">
+                                    <h4 class="post-title">五四大街与五四运动的历史关系研究</h4>
+                                    <p class="post-text">
+                                        大家好，我最近在研究五四大街的历史沿革。从史料来看，五四大街在1919年五四运动期间发挥了重要作用。北大红楼作为《新青年》编辑部的所在地，是新文化运动的策源地。请问有没有研究同仁可以分享更多关于当时北大红楼周边街道布局的史料？
+                                    </p>
+                                </div>
+                                <div class="post-footer">
+                                    <div class="post-actions">
+                                        <button class="action-btn like-btn" onclick="likePost(1)">👍 12</button>
+                                        <button class="action-btn comment-btn" onclick="toggleComments(1)">💬 5</button>
+                                        <button class="action-btn share-btn">📤 分享</button>
+                                    </div>
+                                </div>
+
+                                <!-- 回复区域 -->
+                                <div class="comments-section" id="comments-1">
+                                    <div class="comment">
+                                        <div class="comment-avatar">🎓</div>
+                                        <div class="comment-content">
+                                            <span class="comment-author">学生_张伟</span>
+                                            <span class="comment-time">2025-01-10 15:20</span>
+                                            <p class="comment-text">我手头有一些1920年代的北大红楼照片，可以私信发给您参考。</p>
+                                            <div class="comment-actions">
+                                                <button class="comment-action-btn">👍 3</button>
+                                                <button class="comment-action-btn">回复</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="comment">
+                                        <div class="comment-avatar">📖</div>
+                                        <div class="comment-content">
+                                            <span class="comment-author">历史爱好者_王芳</span>
+                                            <span class="comment-time">2025-01-10 16:15</span>
+                                            <p class="comment-text">推荐您查看《北京档案》2023年第4期，有关于五四运动街道路线的详细考证。</p>
+                                            <div class="comment-actions">
+                                                <button class="comment-action-btn">👍 5</button>
+                                                <button class="comment-action-btn">回复</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="add-comment">
+                                        <input type="text" class="comment-input" placeholder="发表评论...">
+                                        <button class="comment-submit-btn">发表</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 帖子2 -->
+                            <div class="forum-post">
+                                <div class="post-header">
+                                    <div class="post-author">
+                                        <div class="author-avatar">🚶</div>
+                                        <div class="author-info">
+                                            <span class="author-name">Citywalk爱好者_小陈</span>
+                                            <span class="post-category">Citywalk分享</span>
+                                        </div>
+                                    </div>
+                                    <div class="post-time">2025-01-09 10:15</div>
+                                </div>
+                                <div class="post-content">
+                                    <h4 class="post-title">五四大街Citywalk路线推荐 🌸</h4>
+                                    <p class="post-text">
+                                        今天下午去五四大街Citywalk了，分享一个超棒的路线！从北大红楼开始→往西走欣赏红砖墙→到景山公园看日落→途经中国美术馆看展→最后在沙滩南巷找家咖啡馆休息。秋天的五四大街银杏叶黄得刚好，拍照出片率100%！强烈推荐大家去打卡～
+                                    </p>
+                                </div>
+                                <div class="post-footer">
+                                    <div class="post-actions">
+                                        <button class="action-btn like-btn" onclick="likePost(2)">👍 28</button>
+                                        <button class="action-btn comment-btn" onclick="toggleComments(2)">💬 12</button>
+                                        <button class="action-btn share-btn">📤 分享</button>
+                                    </div>
+                                </div>
+
+                                <!-- 回复区域 -->
+                                <div class="comments-section" id="comments-2">
+                                    <div class="comment">
+                                        <div class="comment-avatar">📸</div>
+                                        <div class="comment-content">
+                                            <span class="comment-author">摄影师_赵雷</span>
+                                            <span class="comment-time">2025-01-09 11:00</span>
+                                            <p class="comment-text">太棒了！请问是在哪个时间段去的？我想去拍日落，怕人太多。</p>
+                                            <div class="comment-actions">
+                                                <button class="comment-action-btn">👍 4</button>
+                                                <button class="comment-action-btn">回复</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="comment">
+                                        <div class="comment-avatar">☕</div>
+                                        <div class="comment-content">
+                                            <span class="comment-author">小陈</span>
+                                            <span class="comment-time">2025-01-09 11:30</span>
+                                            <p class="comment-text">下午4点半到6点人相对少些，5点20左右景山公园日落最美！沙滩南巷有家"老北京咖啡馆"很不错。</p>
+                                            <div class="comment-actions">
+                                                <button class="comment-action-btn">👍 8</button>
+                                                <button class="comment-action-btn">回复</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="add-comment">
+                                        <input type="text" class="comment-input" placeholder="发表评论...">
+                                        <button class="comment-submit-btn">发表</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 帖子3 -->
+                            <div class="forum-post">
+                                <div class="post-header">
+                                    <div class="post-author">
+                                        <div class="author-avatar">🏛️</div>
+                                        <div class="author-info">
+                                            <span class="author-name">文物研究者_刘强</span>
+                                            <span class="post-category">历史探讨</span>
+                                        </div>
+                                    </div>
+                                    <div class="post-time">2025-01-08 09:45</div>
+                                </div>
+                                <div class="post-content">
+                                    <h4 class="post-title">北大红楼建筑保护的几点思考</h4>
+                                    <p class="post-text">
+                                        作为文物工作者，想和大家讨论北大红楼的保护问题。近年来红楼周边环境改善很大，但我担心几个问题：1）游客增多对建筑本体的磨损如何控制？2）周边商业开发是否会影响历史风貌？3）数字化保存的进展如何？希望听听大家的看法。
+                                    </p>
+                                </div>
+                                <div class="post-footer">
+                                    <div class="post-actions">
+                                        <button class="action-btn like-btn" onclick="likePost(3)">👍 45</button>
+                                        <button class="action-btn comment-btn" onclick="toggleComments(3)">💬 18</button>
+                                        <button class="action-btn share-btn">📤 分享</button>
+                                    </div>
+                                </div>
+
+                                <!-- 回复区域 -->
+                                <div class="comments-section" id="comments-3">
+                                    <div class="comment">
+                                        <div class="comment-avatar">🔧</div>
+                                        <div class="comment-content">
+                                            <span class="comment-author">文化遗产保护者</span>
+                                            <span class="comment-time">2025-01-08 10:30</span>
+                                            <p class="comment-text">您提出的问题很关键！关于数字化保存，听说北大红楼正在做3D扫描项目，年底应该会有成果公布。</p>
+                                            <div class="comment-actions">
+                                                <button class="comment-action-btn">👍 15</button>
+                                                <button class="comment-action-btn">回复</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="add-comment">
+                                        <input type="text" class="comment-input" placeholder="发表评论...">
+                                        <button class="comment-submit-btn">发表</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 帖子4 -->
+                            <div class="forum-post">
+                                <div class="post-header">
+                                    <div class="post-author">
+                                        <div class="author-avatar">🎨</div>
+                                        <div class="author-info">
+                                            <span class="author-name">艺术生_小美</span>
+                                            <span class="post-category">文化传承</span>
+                                        </div>
+                                    </div>
+                                    <div class="post-time">2025-01-07 16:20</div>
+                                </div>
+                                <div class="post-content">
+                                    <h4 class="post-title">在五四大街写生的感悟</h4>
+                                    <p class="post-text">
+                                        周末去五四大街写生了，选了个能看到红楼红墙的角度。画着画着突然想到，百年前的青年们也是在这条街上为了理想而奔走。五四精神不是教科书上的文字，而是这种鲜活的力量。推荐大家也来这里走走，用画笔或相机记录下这条街的当下与过去。
+                                    </p>
+                                </div>
+                                <div class="post-footer">
+                                    <div class="post-actions">
+                                        <button class="action-btn like-btn" onclick="likePost(4)">👍 67</button>
+                                        <button class="action-btn comment-btn" onclick="toggleComments(4)">💬 23</button>
+                                        <button class="action-btn share-btn">📤 分享</button>
+                                    </div>
+                                </div>
+
+                                <!-- 回复区域 -->
+                                <div class="comments-section" id="comments-4">
+                                    <div class="comment">
+                                        <div class="comment-avatar">🎭</div>
+                                        <div class="comment-content">
+                                            <span class="comment-author">戏剧学院学生</span>
+                                            <span class="comment-time">2025-01-07 17:00</span>
+                                            <p class="comment-text">说得太好了！下周末我们也去写生，可以一起吗？</p>
+                                            <div class="comment-actions">
+                                                <button class="comment-action-btn">👍 6</button>
+                                                <button class="comment-action-btn">回复</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="comment">
+                                        <div class="comment-avatar">🎨</div>
+                                        <div class="comment-content">
+                                            <span class="comment-author">小美</span>
+                                            <span class="comment-time">2025-01-07 17:20</span>
+                                            <p class="comment-text">当然可以！周末上午10点在红楼东门集合怎么样？</p>
+                                            <div class="comment-actions">
+                                                <button class="comment-action-btn">👍 4</button>
+                                                <button class="comment-action-btn">回复</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="add-comment">
+                                        <input type="text" class="comment-input" placeholder="发表评论...">
+                                        <button class="comment-submit-btn">发表</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 帖子5 -->
+                            <div class="forum-post">
+                                <div class="post-header">
+                                    <div class="post-author">
+                                        <div class="author-avatar">🌟</div>
+                                        <div class="author-info">
+                                            <span class="author-name">志愿者_小红</span>
+                                            <span class="post-category">文化传承</span>
+                                        </div>
+                                    </div>
+                                    <div class="post-time">2025-01-06 13:00</div>
+                                </div>
+                                <div class="post-content">
+                                    <h4 class="post-title">北大红楼新青年志愿者招募啦！</h4>
+                                    <p class="post-text">
+                                        五四精神，薪火相传！北大红楼新青年志愿者服务队正在招募志愿者。主要工作包括：为游客讲解红楼历史、协助组织文化活动、参与红色文化传播。如果你热爱历史文化，愿意为传承五四精神贡献力量，欢迎加入我们！期待与志同道合的你相遇～
+                                    </p>
+                                </div>
+                                <div class="post-footer">
+                                    <div class="post-actions">
+                                        <button class="action-btn like-btn" onclick="likePost(5)">👍 89</button>
+                                        <button class="action-btn comment-btn" onclick="toggleComments(5)">💬 34</button>
+                                        <button class="action-btn share-btn">📤 分享</button>
+                                    </div>
+                                </div>
+
+                                <!-- 回复区域 -->
+                                <div class="comments-section" id="comments-5">
+                                    <div class="comment">
+                                        <div class="comment-avatar">🙋</div>
+                                        <div class="comment-content">
+                                            <span class="comment-author">大学生_小王</span>
+                                            <span class="comment-time">2025-01-06 14:00</span>
+                                            <p class="comment-text">请问在校大学生可以报名吗？需要什么条件？</p>
+                                            <div class="comment-actions">
+                                                <button class="comment-action-btn">👍 8</button>
+                                                <button class="comment-action-btn">回复</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="comment">
+                                        <div class="comment-avatar">🌟</div>
+                                        <div class="comment-content">
+                                            <span class="comment-author">小红</span>
+                                            <span class="comment-time">2025-01-06 14:30</span>
+                                            <p class="comment-text">可以的！欢迎在校大学生加入。需要热爱历史文化，能保证每周至少4小时的志愿服务时间。报名链接：[北大红楼志愿者官网]，期待你的加入！</p>
+                                            <div class="comment-actions">
+                                                <button class="comment-action-btn">👍 12</button>
+                                                <button class="comment-action-btn">回复</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="add-comment">
+                                        <input type="text" class="comment-input" placeholder="发表评论...">
+                                        <button class="comment-submit-btn">发表</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 加载更多 -->
+                        <div class="load-more-section">
+                            <button class="load-more-btn" onclick="loadMorePosts()">加载更多帖子</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 网站页脚 -->
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">联系我们</h3>
+                    <p class="footer-text">邮箱：2023202335@ruc.edu.cn</p>
+                    <p class="footer-text">地址：北京市海淀区中关村大街59号</p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">关于我们</h3>
+                    <p class="footer-text">街忆五四数字记忆项目</p>
+                    <p class="footer-text" style="font-size: 0.9rem; margin-top: 10px;">本项目组是来自中国人民大学信息资源管理学院"数字记忆建构的理论与方法"课堂的专题小组，致力于探索属于北京五四大街的独家记忆，欢迎加入我们，发现更多可能。</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2025 街忆五四·数字记忆小组 版权所有
+                </p>
+                <p class="footer-notice">
+                    网页内部分内容来源于网络，如涉及版权问题请与我们联系
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 口述史弹窗 -->
+    <div id="oral-modal" class="oral-modal">
+        <div class="oral-modal-content">
+            <div class="oral-modal-header">
+                <h2 id="oral-modal-title" class="oral-modal-title">口述史标题</h2>
+                <button class="oral-modal-close" onclick="closeOralModal()">×</button>
+            </div>
+            <div class="oral-modal-body">
+                <div class="oral-audio-section">
+                    <button id="oral-play-btn" class="oral-play-btn" onclick="toggleOralAudio()">
+                        <span id="play-icon">▶️</span> 聆听录音
+                    </button>
+                    <audio id="oral-audio">
+                        <source id="oral-audio-source" src="" type="audio/mp4">
+                    </audio>
+                </div>
+                <div class="oral-info">
+                    <p id="oral-modal-info" class="oral-modal-info">受访者信息</p>
+                </div>
+                <div id="oral-modal-text" class="oral-modal-text">
+                    访谈全文内容
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mammoth.js for docx parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <!-- 首先加载主脚本 -->
+    <script src="script.js"></script>
+    <!-- Google Maps API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg&libraries=places&callback=initMap"></script>
+</body>
+</html>
